@@ -1,4 +1,4 @@
-A Collection of lua components built on top of evpoco. These components provide an interface to evpoco components to lua and provide certain additional features, together necessary for developing a evlua "web application" as well as a "standalone application".
+Collection of lua components built on top of evpoco. These components provide an interface to evpoco components to lua and provide certain additional features, together necessary for developing a evlua "web application" as well as a "standalone application".
 
 The general assumption in the applications is that IO is event driven and cooperative multi-tasking is achieved, while having a fixed number of underlying OS threads.
 
@@ -35,4 +35,4 @@ The library itself depends on a host of other libraries listed within this docum
 	4. 	external_service_client: REST client for interfacing services across internet
 	5. controller: provides single point of entry to all REST requests "handle_request", to which handle to request and response are passed. This in turn locates the lua class and method to be run for the request based on url
  
-
+[evlua](https://github.com/Tekenlight/.github/wiki/evlua)
