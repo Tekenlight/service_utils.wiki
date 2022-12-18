@@ -36,4 +36,4 @@ The library itself depends on a host of other libraries listed within this docum
 	5. controller: provides single point of entry to all REST requests "handle_request", to which handle to request and response are passed. This in turn locates the lua class and method to be run for the request based on url
  
 ---
-[evlua](https://github.com/Tekenlight/.github/wiki/evlua)
+[../evlua](https://github.com/Tekenlight/.github/wiki/evlua)
