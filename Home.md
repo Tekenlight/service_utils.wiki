@@ -1,4 +1,4 @@
-service_utils is a layer of lua code in the evlua platform.
+service_utils is a layer of lua code in evlua
 
 The lua components built on top of evpoco provide an interface to evpoco components to lua and provide certain additional features, together necessary for developing a evlua "web application" as well as a "standalone application".
 
