@@ -1,4 +1,6 @@
-Collection of lua components built on top of evpoco. These components provide an interface to evpoco components to lua and provide certain additional features, together necessary for developing a evlua "web application" as well as a "standalone application".
+service_utils is a layer of lua code in the evlua platform.
+
+The lua components built on top of evpoco provide an interface to evpoco components to lua and provide certain additional features, together necessary for developing a evlua "web application" as well as a "standalone application".
 
 The general assumption in the applications is that IO is event driven and cooperative multi-tasking is achieved, while having a fixed number of underlying OS threads.
 
