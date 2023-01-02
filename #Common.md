@@ -1,1 +1,0 @@
-[../evlua](https://github.com/Tekenlight/service_utils.wiki.git)
