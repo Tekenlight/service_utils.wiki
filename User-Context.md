@@ -1,1 +1,0 @@
-**[back](https://github.com/Tekenlight/service_utils/wiki/Common)**
