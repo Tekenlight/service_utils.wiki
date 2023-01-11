@@ -7,4 +7,4 @@ A set of utilities :
 
 
 
-**[back](https://github.com/Tekenlight/service_utils/wiki)**
+[back](https://github.com/Tekenlight/service_utils/wiki)
