@@ -8,7 +8,7 @@ The library itself depends on a host of other libraries listed within this docum
 
 ##### Components
 1. [common](https://github.com/Tekenlight/service_utils/wiki/Common)
-2. jwt: A minimalist jwt class to generate, sign and veriy jwt tokens
+2. [jwt](https://github.com/Tekenlight/service_utils/wiki/jwt)
 3. WS (Web Sockets):
 	1. web_socket: A class to connect fresh and accept incoming websocket connection requests.
 	2. ws_util: Class to close, ping, send and receive messages, access websockets from pool, 
