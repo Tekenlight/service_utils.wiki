@@ -7,12 +7,7 @@ The general assumption in the applications is that IO is event driven and cooper
 The library itself depends on a host of other libraries listed within this document. Most significant ones being luaffifb, lua_schema, efio
 
 ##### Components
-1. common: A set of utilities
-	1. User context: A lua class that contains access to the environment (user session, database connection, etc...) for an application service
-	2. pool_repos: Provides a repository of named connection pools, currently used in websockets
-	3. password_generator: A set of reusable functions for random number generation and new password generation
-		1. utils: Generation of random integer and generation of random number of bytes
-	4. msg_literal: A utility to generate a message based on a template (format string)
+1. [common](https://github.com/Tekenlight/service_utils/wiki/Common)
 2. jwt: A minimalist jwt class to generate, sign and veriy jwt tokens
 3. WS (Web Sockets):
 	1. web_socket: A class to connect fresh and accept incoming websocket connection requests.
