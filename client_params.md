@@ -1,0 +1,1 @@
+A class to hold a set of connection parameters to different databases
