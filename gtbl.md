@@ -1,0 +1,1 @@
+Tool to specify and generate mapping between lua objects and RDBMS (Currently only Postgresql) tables
