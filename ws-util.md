@@ -1,1 +1,2 @@
-**[back](https://github.com/Tekenlight/service_utils/wiki/Web-Sockets)**
+##### ws_util
+Class to close, ping, send and receive messages, access websockets from pool,
