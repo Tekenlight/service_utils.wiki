@@ -2,7 +2,7 @@
 The element tags, attributes and namespaces that are permissable in schemarules and their possible values are as follows : 
 |Elements |Child elements  | Atrributes   |
 |---|---|---|
-|app_info|rule_set(unbounded), mapping|nil|
+|app_info|rule_set(unbounded), mapping|N/A|
 |rule_set|rule(unbounded)|package, rule_set_name|
 |rule|validation,error_def, assertion|type(dependent/independent)*, ref_element|
 |validation|N/A|condition, ae_condition(for array), package, method, argument_type(scalar/array)*, argument*, addnl_argument|
