@@ -1,0 +1,1 @@
+Library class to achieve single table CRUD operations
