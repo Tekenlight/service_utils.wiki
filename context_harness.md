@@ -1,0 +1,1 @@
+Class to create a new operating context object, which is an input to all methods implementing REST API.
