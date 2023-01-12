@@ -1,4 +1,5 @@
 ### Schemarules Library functions
+validate_map.run is the function which validate the xml.
 The element tags, attributes and namespaces that are permissable in schemarules and their possible values are as follows : 
 |Elements |Child elements  | Atrributes   |
 |---|---|---|
