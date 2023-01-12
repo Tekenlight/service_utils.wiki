@@ -1,0 +1,1 @@
+Library class to achieve SELECT/INSERT/UPDATE/DELETE of one record of a table
