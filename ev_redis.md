@@ -1,0 +1,1 @@
+Interace to access data (read and write) in REDIS
