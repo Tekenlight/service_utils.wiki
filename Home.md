@@ -9,9 +9,7 @@ The library itself depends on a host of other libraries listed within this docum
 ##### Components
 1. [common](https://github.com/Tekenlight/service_utils/wiki/Common)
 2. [jwt](https://github.com/Tekenlight/service_utils/wiki/jwt)
-3. WS (Web Sockets):
-	1. web_socket: A class to connect fresh and accept incoming websocket connection requests.
-	2. ws_util: Class to close, ping, send and receive messages, access websockets from pool, 
+3. [WS (Web Sockets)](https://github.com/Tekenlight/service_utils/wiki/Web-Sockets)
 4. SMTP client
 5. schemarules:
 	1. gval: Tool to specify and generate validation checks that should be done on a given input object to a REST API
