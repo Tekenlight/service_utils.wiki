@@ -1,0 +1,1 @@
+REST client for interfacing serices which are within one LAN.
