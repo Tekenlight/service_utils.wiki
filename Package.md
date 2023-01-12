@@ -1,5 +1,5 @@
 ##### Package
 A utility to build a repository into executable code and to deploy this code.
-* build : Tool to build executable code in a evlua repository.
-* deploy : Tool to deploy the build code.
-* Library functions
+* [build](https://github.com/Tekenlight/service_utils/wiki/build)
+* [deploy](https://github.com/Tekenlight/service_utils/wiki/deploy)
+* [Library functions](https://github.com/Tekenlight/service_utils/wiki/Package-lib)
