@@ -1,2 +1,5 @@
-##### Schemarules Library functions
-These are the library functions to execute the checks
+### Schemarules Library functions
+The element tags, attributes and namespaces that are permissable in schemarules and their possible values are as follows : 
+ __________ ________________ ____________
+| Elements | Child elements | Attributes | 
+ 
