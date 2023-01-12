@@ -15,3 +15,4 @@ The library itself depends on a host of other libraries listed within this docum
 6. [orm](https://github.com/Tekenlight/service_utils/wiki/orm)
 7. [db](https://github.com/Tekenlight/service_utils/wiki/db)
 8. [REST](https://github.com/Tekenlight/service_utils/wiki/REST)
+9. [Package](https://github.com/Tekenlight/service_utils/wiki/Package)
