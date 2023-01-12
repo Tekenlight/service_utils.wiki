@@ -14,8 +14,8 @@
   * [library functions](https://github.com/Tekenlight/service_utils/wiki/schemarules-lib)
 * **_[orm](https://github.com/Tekenlight/service_utils/wiki/orm)_**
   * [gtbl](https://github.com/Tekenlight/service_utils/wiki/gtbl)
-  * [library functions for single record](https://github.com/Tekenlight/service_utils/wiki/gtbl-lib1)
-  * [library functions for single table](https://github.com/Tekenlight/service_utils/wiki/gtbl-lib2)
+  * [library functions for single record](https://github.com/Tekenlight/service_utils/wiki/gtbl-library-class-for-single-record-CRUD)
+  * [library functions for single table](https://github.com/Tekenlight/service_utils/wiki/gtbl-library-class-for-single-table-CRUD)
 * **_[db](https://github.com/Tekenlight/service_utils/wiki/db)_**
   * [client_parmas](https://github.com/Tekenlight/service_utils/wiki/client_params)
   * [ev_database](https://github.com/Tekenlight/service_utils/wiki/ev_database)
