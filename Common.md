@@ -5,4 +5,4 @@ A set of utilities :
 * [password_generator](https://github.com/Tekenlight/service_utils/wiki/password_generator)
 * [msg_literal](https://github.com/Tekenlight/service_utils/wiki/msg_literals)
 
-**[<-](https://github.com/Tekenlight/service_utils/wiki)**
+[back](https://github.com/Tekenlight/service_utils/wiki)
