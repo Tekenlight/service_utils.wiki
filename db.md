@@ -1,4 +1,5 @@
-##### db :  A set of connectors to different databases (Currently only Postgresql and REDIS [WIP])
+##### db  
+A set of connectors to different databases (Currently only Postgresql and REDIS [WIP])
 
 * client_params: A class to hold a set of connection parameters to different databases
 * ev_database: util to make connection to a database
