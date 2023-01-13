@@ -27,20 +27,20 @@ Each element and attribute is briefly defined below :
 
   * rule_set_name : It is the name given by the user to the whole rule_set, so when calling a rule_set user calls it by rule_set_name.
 * **rule** : A rule is the check that is applicable on a scalar value ones or can recursively check set of values in an array object.
- * type : There are two values possible dependent/independent, depending upon the fact if the rule is dependent on other rules or not.
- * ref_element : referred element for the rule
+  * type : There are two values possible dependent/independent, depending upon the fact if the rule is dependent on other rules or not.
+  * ref_element : referred element for the rule
 * **validation** : This tag is used to refer an external method written in lua and pass arguments to check a particular condition.
- * condition : If the condition is true then only validation check will execute.
- * ae_condition : It is same as the condition. The only difference is it expects the argument to be an array so it can recursively check the condition for each array item.
- * method : The external method to which the validation is referring to.
- * package : same as the package above(in case of external method writtern in lua, user  can refer to the file).
- * argument_type : There are two values possible scalar and array. Based on this only ae_condition or condition works.
- * argument and addnl argument : These are the parameters to the method being called.
+  * condition : If the condition is true then only validation check will execute.
+  * ae_condition : It is same as the condition. The only difference is it expects the argument to be an array so it can recursively check the condition for each array item.
+  * method : The external method to which the validation is referring to.
+  * package : same as the package above(in case of external method writtern in lua, user  can refer to the file).
+  * argument_type : There are two values possible scalar and array. Based on this only ae_condition or condition works.
+  * argument and addnl argument : These are the parameters to the method being called.
 * **assertion** : These are the elements to check a condition in the validation xml itself.
     
     > for example \
-    > <assertion>(obj.id == nil)</assertion>
+    > \<assertion\>(obj.id == nil)\<\/assertion\>
 
 * **error_def** : This element is used to give error messages. There are two ways to return error messages using following elements :
- * error_message : In this element user can directly give the error message inside the element.
- * error_code : Using this method one has to give literal_id of the error message. This key value pair of error_id and error_message is saved  in a lua file.
+  * error_message : In this element user can directly give the error message inside the element.
+  * error_code : Using this method one has to give literal_id of the error message. This key value pair of error_id and error_message is saved  in a lua file.
