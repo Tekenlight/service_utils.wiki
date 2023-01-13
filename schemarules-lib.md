@@ -13,3 +13,7 @@ The element tags, attributes and namespaces that are permissable in schemarules 
 |error_code(for error message corresponding to a literal id)|N/A|N/A|
 
 The attributes marked * are mandatory.
+
+Each element and attribute is briefly defined below : 
+
+* app_info : 
