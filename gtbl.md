@@ -4,6 +4,7 @@ This tool specifically is used to convert a xml file defining a table into a lua
 The usage of the tool is as follows : 
 
  > Usage: gtbl <tbl_xml_file> <common_ref_module> [<output_directory>] \
- > for example : \ 
+ > for example :
+ > \
  > gtbl BIOP_USER_PROFILE.xml biop/registrar build
 
