@@ -20,7 +20,7 @@ Each element and attribute is briefly defined below :
 * **rule_set** : rule_set as the name suggests is the set of rule elements. It has two attributes : 
   * package : A typical package is like 
     
-    > <product><package><validation_directory><target_filename>\
+    > \<product\>\<package\><validation_directory><target_filename>\
     > for example : \
     > (biop.registrar.val.user_validations)\
     > So, the validation lua file will be created as biop/registrar/val/user_validations.lua
