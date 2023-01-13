@@ -1,4 +1,5 @@
 Tool to specify and generate mapping between lua objects and RDBMS (Currently only Postgresql) tables. \
+\
 This tool specifically is used to convert a xml file defining a table into a lua file conceptually containing the same table. In corresponding lua file, columns are in objects. Apart from this, the lua file contains insert, logical delete, delete, update and select statements.
 This tool also creates a sql file to create the table in the database of postgresql.
 
