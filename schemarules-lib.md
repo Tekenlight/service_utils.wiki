@@ -19,6 +19,7 @@ Each element and attribute is briefly defined below :
 * app_info : app_info is the root element in the xml that holds all the rule_sets.
 * rule_set : rule_set as the name suggests is the set of rule elements. It has two attributes : 
   * package : A typical package is like 
+    
     >
     >
     > <product><package><validation_directory><target_filename>\
