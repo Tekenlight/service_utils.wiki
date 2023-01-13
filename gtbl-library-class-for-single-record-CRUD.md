@@ -25,8 +25,29 @@
  > This function modifies a particular record by identifyng it through the input object's key_column and then changing all the updated
  > columns in the table. After the successful modification of the record the version of the record is increamented by 1.
  > ##### PARAMETERS :
- > self, context, obj(object to be added)
+ > self, context, obj(object to be modified)
  > ##### RETURN :
  > true or false and error message
  > ##### ERROR : 
  > Record not found for <key_column>.
+
+* ### single_crud.delete : 
+ >  ##### DESCRIPTION :  
+ > This function deletes the record physically or logically based on the soft_del attribute passed by the user in the xml file of the table.
+ > ##### PARAMETERS :
+ > self, context, obj(object to be deleted)
+ > ##### RETURN :
+ > true or false and error message
+ > ##### ERROR : 
+ > Record not found for <key_column>.
+
+* ### single_crud.undelete : 
+ >  ##### DESCRIPTION :  
+ > This function undeletes a record if the soft_delete is true in the table.
+ > ##### PARAMETERS :
+ > self, context, obj(object to be undeleted)
+ > ##### RETURN :
+ > true or false and error message
+ > ##### ERROR : 
+ > Record not found for <key_column>.
+ > [<Database>.<table>] does not support soft delete(If the table does not have the option for soft delete)
