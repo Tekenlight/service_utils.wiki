@@ -22,7 +22,7 @@ An idl file(.xml) is written to specify all the methods for a particular entity.
 
 Each attribute and element is defined briefly below : 
 
-* **host_config_rec : Host config defines the configuration properties.
+* **host_config_rec** : Host config defines the configuration properties.
 * **host** : Sets host in properties file.
 * **port** : Sets port number in properties file.
 * **secure** : Sets secure flag in properties file. (true/false)
