@@ -1,0 +1,1 @@
+This tool generates rockspec file during build tool is running.
