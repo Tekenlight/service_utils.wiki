@@ -10,7 +10,7 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### PARAMETERS :
   >
-  > self, name, ss
+  > connection object, name, ss
   >
   > ###### RETURN :
   >
@@ -18,10 +18,10 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### ERROR :
   >
-  > self should be a table and not nil
-  > self.\_pool should be a userdata and not nil
-  > Name should be a string and not nil
-  > Ss should be a userdata and not nil
+  > connection object should be a table and not nil \
+  > connection_object.\_pool should be a userdata and not nil \
+  > Name should be a string and not nil \
+  > Ss should be a userdata and not nil \
 
 - ### get_from_pool :
 
@@ -31,7 +31,7 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### PARAMETERS :
   >
-  > self, name
+  > connection object, name
   >
   > ###### RETURN :
   >
@@ -39,10 +39,10 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### ERROR :
   >
-  > elf should be a table and not nil
-  > self.\_pool should be a userdata and not nil
-  > Name should be a string and not nil
-  > self.allow_sharing sharing should be true
+  > connection object should be a table and not nil \
+  > connection_object.\_pool should be a userdata and not nil \
+  > Name should be a string and not nil \
+  > connection_object.allow_sharing sharing should be true \
 
 - ### share_from_pool :
 
@@ -52,7 +52,7 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### PARAMETERS :
   >
-  > self, name
+  > connection object, name
   >
   > ###### RETURN :
   >
@@ -60,10 +60,10 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### ERROR :
   >
-  > self should be a table and not nil
-  > self.\_pool should be a userdata and not nil
-  > Name should be a string and not nil
-  > self.allow_sharing sharing should be true
+  > connection object should be a table and not nil \
+  > connection_object.\_pool should be a userdata and not nil \
+  > Name should be a string and not nil \ 
+  > connection_object.allow_sharing sharing should be true \
 
 - ### new :
 
@@ -81,5 +81,5 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### ERROR :
   >
-  > poolname should not be nil and should be a string
+  > poolname should not be nil and should be a string \
   > allow_sharing should be a boolean value
