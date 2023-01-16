@@ -28,6 +28,5 @@
   * [external_service_client](https://github.com/Tekenlight/service_utils/wiki/external_service_client)
   * [controller](https://github.com/Tekenlight/service_utils/wiki/controller)
 * **_[Package](https://github.com/Tekenlight/service_utils/wiki/Package)_**
-  * [build](https://github.com/Tekenlight/service_utils/wiki/build)
-  * [deploy](https://github.com/Tekenlight/service_utils/wiki/deploy)
+  * [build and deploy](https://github.com/Tekenlight/service_utils/wiki/build)
   * [library functions](https://github.com/Tekenlight/service_utils/wiki/package-lib)
