@@ -1,6 +1,6 @@
 It is a tool to build executable code in a evlua repository and deploy the code to local or system repositories.
-Usage : 
- > Just write following command in a evlua repository : \
+Usage : \
+ Just write following command in a evlua repository :
  > build \
  > deploy local \
  > or \
@@ -14,6 +14,5 @@ Following are the directories and their corresponding operations :
   * idl : Converts the xml file present in the idl folder into a lua file(Using tool gidl).
   * xsd : Converts the xsd file present in the xsd folder into a lua file(Using tool gidl).
 \
-\
-* The resultant structure of a repository is a subset of the following structure : 
+* _The resultant structure of a repository is a subset of the following structure :_
  > > <img src="https://user-images.githubusercontent.com/94963990/212743345-7f944069-335c-4db4-94f4-3e441a71cb7d.png" alt="drawing" width="400" height="400"/>
