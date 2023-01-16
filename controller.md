@@ -22,6 +22,6 @@ This utility provides single point of entry to all REST requests "handle_request
   > Null message received, while expecting one(If request object doesn't have record, while the request is expecting one).
   > Invalid error code returned <ret_status>.(When ret_status is not a number or 200 < ret < 500)
 
-* ###rest_controller.handle_websocket_upgrade : 
-* ###rest_controller.handle_upgrade_request :
-* ###rest_controller.handle_request : 
+* ### rest_controller.handle_websocket_upgrade : 
+* ### rest_controller.handle_upgrade_request :
+* ### rest_controller.handle_request : 
