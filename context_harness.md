@@ -4,11 +4,13 @@ Class to create a new operating context object, which is an input to all methods
 
   > ###### DESCRIPTION :
   >
-  > As the name suggest this function pepares the user context(an object containing data like user_id, token, module path) which afterwards can be used in any repository, the user is working in.
+  > As the name suggest this function pepares the user context(an object containing data like user_id, token, module path, creation data, updation data etc.) which afterwards can be used in any repository, wherever the user is working.
   >
   > ###### PARAMETERS :
   >
-  > databases connection params table, module path, jwt_token 
+  > databases connection params table : table \
+  > module path : string \
+  > jwt_token : string 
   >
   > ###### RETURN :
   >
@@ -24,11 +26,12 @@ Class to create a new operating context object, which is an input to all methods
 
   > ###### DESCRIPTION :
   >
-  > This function takes care of a request, it checks if the request needs any authentication and then the token in the request. This function also returns user context. 
+  > This function prepare user_context for a REST API, it takes the url and prepares the user context for the request(which is passed in the function as a parameter). 
   >
   > ###### PARAMETERS :
   >
-  > request, url parts 
+  > request : table \
+  > url parts : table
   >
   > ###### RETURN :
   >
