@@ -1,6 +1,6 @@
 ### <u>password_generator :</u>
 
-A set of reusable functions for random number generation and new password generation.
+This is a set of reusable functions for random number generation and new password generation.
 
 - ### generate_pw:
 
@@ -24,11 +24,11 @@ A set of reusable functions for random number generation and new password genera
 
   > ###### DESCRIPTION :
   >
-  > Generates a random string whose length is given in the parameter.
+  > Generates a random string of numbers whose length is given in the parameter.
   >
   > ###### PARAMETERS :
   >
-  > len(length of needed string)
+  > len(length of required random string of numbers) : integer
   >
   > ###### RETURN :
   >
@@ -62,11 +62,11 @@ A set of reusable functions for random number generation and new password genera
   > >
   > > - #### get_rand_bytes:
   > >
-  > >   gives random bytes of a given length.
+  > >   Returns random bytes of a given length.
   > >
   > >   ###### PARAMETERS :
   > >
-  > >   size
+  > >   size : integer
   > >
   > >   ###### RETURN :
   > >
