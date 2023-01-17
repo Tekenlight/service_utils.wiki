@@ -1,4 +1,4 @@
-A set of utilities : 
+Common is a set containing following list of utilities. These utilities are widely used in the project and hence are name common.
 
 * [User context](https://github.com/Tekenlight/service_utils/wiki/user-Context)
 * [pool_repos](https://github.com/Tekenlight/service_utils/wiki/pool_repos)
