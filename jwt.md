@@ -58,7 +58,7 @@
  > deserialize the data based on the key. Then if the caller passed verify as true then
  > it validates the token through function “valid”.
  > ##### PARAMETERS : 
- > data : table \ 
+ > data : table \
  > key : string \
  > verify : boolean
  > ##### RETURN : 
