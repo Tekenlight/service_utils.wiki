@@ -10,6 +10,7 @@ The usage of the tool is as follows :
  > \
  > gtbl BIOP_USER_PROFILE.xml biop/registrar build
 
+* The element tags, attributes and namespaces that are permissable in table xml files and their possible values are as follows :
 | Elements | Child Elements | Attributes |
 |---|---|---|
 | tbldef | columns*, indexes | name*, database_schema*, tablespace*, package* |
