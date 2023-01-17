@@ -10,7 +10,9 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### PARAMETERS :
   >
-  > connection object, name, ss
+  > connection object : table \
+  > name of the pool : string \
+  > ss : handle to client socket \
   >
   > ###### RETURN :
   >
@@ -20,8 +22,8 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > connection object should be a table and not nil \
   > connection_object.\_pool should be a userdata and not nil \
-  > Name should be a string and not nil \
-  > Ss should be a userdata and not nil \
+  > name of the pool should be a string and not nil \
+  > ss should be a userdata and not nil \
 
 - ### get_from_pool :
 
@@ -31,11 +33,12 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### PARAMETERS :
   >
-  > connection object, name
+  > connection object : table \
+  > name of the pool : string \
   >
   > ###### RETURN :
   >
-  > ss
+  > ss : handle to client socket
   >
   > ###### ERROR :
   >
@@ -52,11 +55,12 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### PARAMETERS :
   >
-  > connection object, name
+  > connection object : table \
+  > name : string \
   >
   > ###### RETURN :
   >
-  > ss
+  > ss : handle to client socket
   >
   > ###### ERROR :
   >
@@ -73,7 +77,8 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > ###### PARAMETERS :
   >
-  > poolname, allow_sharing
+  > poolname : string \
+  > allow_sharing : boolean(true if user wants to enable sharing of pool) \
   >
   > ###### RETURN :
   >
