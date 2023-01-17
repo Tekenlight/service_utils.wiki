@@ -8,7 +8,7 @@ REST client for interfacing services across internet.
   >
   > ###### PARAMETERS :
   >
-  > input object containing inp.port, inp.secure(boolean) etc. 
+  > input(object containing port number, url, secure(boolean)) : table \  
   >
   > ###### RETURN :
   >
@@ -29,7 +29,9 @@ REST client for interfacing services across internet.
   >
   > ###### PARAMETERS :
   >
-  > client, headers and input objects
+  > client : table \
+  > headers : table \
+  > input : table
   >
   > ###### RETURN :
   >
