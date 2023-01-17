@@ -12,7 +12,7 @@ Provides a repository of named connection pools, currently used in websockets.
   >
   > connection object : table \
   > name of the pool : string \
-  > ss : handle to client socket \
+  > ss : handle to client socket
   >
   > ###### RETURN :
   >
@@ -34,7 +34,7 @@ Provides a repository of named connection pools, currently used in websockets.
   > ###### PARAMETERS :
   >
   > connection object : table \
-  > name of the pool : string \
+  > name of the pool : string
   >
   > ###### RETURN :
   >
@@ -56,7 +56,7 @@ Provides a repository of named connection pools, currently used in websockets.
   > ###### PARAMETERS :
   >
   > connection object : table \
-  > name : string \
+  > name : string
   >
   > ###### RETURN :
   >
@@ -78,7 +78,7 @@ Provides a repository of named connection pools, currently used in websockets.
   > ###### PARAMETERS :
   >
   > poolname : string \
-  > allow_sharing : boolean(true if user wants to enable sharing of pool) \
+  > allow_sharing : boolean(true if user wants to enable sharing of pool)
   >
   > ###### RETURN :
   >
