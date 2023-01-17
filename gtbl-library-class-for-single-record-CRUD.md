@@ -4,7 +4,9 @@
  >  ##### DESCRIPTION :  
  > It fetches single record out of a table inside a given database. It creates a postgresql statement based on the query_params passed by the user and the primary key column
  > ##### PARAMETERS :
- > self, context, query_params
+ > connection : table \
+ > context(user_context) : table \
+ > query_params : table
  > ##### RETURN :
  > true and object(single record) or false and error_message
  > ##### ERROR : 
@@ -14,7 +16,9 @@
  >  ##### DESCRIPTION :  
  > It adds single record into a table. It adds the given object and insert into a table of a given database by creating a query statement
  > ##### PARAMETERS :
- > self, context, obj(object to be added)
+ > connection : table \
+ > context(user_context) : table \
+ > obj(object to be added) : table
  > ##### RETURN :
  > true or false and error message
  > ##### ERROR : 
@@ -25,7 +29,9 @@
  > This function modifies a particular record by identifyng it through the input object's key_column and then changing all the updated
  > columns in the table. After the successful modification of the record the version of the record is increamented by 1.
  > ##### PARAMETERS :
- > self, context, obj(object to be modified)
+ > connection : table \
+ > context : table \
+ > obj(object to be modified) : table
  > ##### RETURN :
  > true or false and error message
  > ##### ERROR : 
@@ -35,7 +41,9 @@
  >  ##### DESCRIPTION :  
  > This function deletes the record physically or logically based on the soft_del attribute passed by the user in the xml file of the table.
  > ##### PARAMETERS :
- > self, context, obj(object to be deleted)
+ > connection : table \
+ > context : table \
+ > obj(object to be deleted) : table
  > ##### RETURN :
  > true or false and error message
  > ##### ERROR : 
@@ -45,7 +53,9 @@
  >  ##### DESCRIPTION :  
  > This function undeletes a record if the soft_delete is true in the table.
  > ##### PARAMETERS :
- > self, context, obj(object to be undeleted)
+ > connection : table \
+ > context : table \
+ > obj(object to be undeleted) : table
  > ##### RETURN :
  > true or false and error message
  > ##### ERROR : 
