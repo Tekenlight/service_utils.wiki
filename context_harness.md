@@ -18,8 +18,8 @@ Class to create a new operating context object, which is an input to all methods
   >
   > ###### ERROR :
   >
-  > database should not be nil.
-  > module path should not be nil and should be a string.
+  > database should not be nil. \
+  > module path should not be nil and should be a string. \
   > jwt_token should not be nil and should be a string.
 
 * ### context_harness.prepare_uc_REST :
@@ -39,6 +39,5 @@ Class to create a new operating context object, which is an input to all methods
   >
   > ###### ERROR :
   >
-  > header X-Auth:JWT token not present.(JWT token not present in the request)
+  > header X-Auth:JWT token not present.(JWT token not present in the request) \
   > Only access tokens are allowed(token is not in the correct format)
- 
