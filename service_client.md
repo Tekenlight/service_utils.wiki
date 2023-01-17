@@ -8,7 +8,8 @@ REST client for interfacing services which are within one LAN.
   >  
   > ###### PARAMETERS :
   >
-  > connection object, input object(module name, class name, method name, product name)
+  > connection : table \
+  > input object(module name, class name, method name, product name) : table
   >
   > ###### RETURN :
   >
@@ -27,7 +28,11 @@ REST client for interfacing services which are within one LAN.
   >  
   > ###### PARAMETERS :
   >
-  > context object, rest_client, uri, headers, request json
+  > context object : table \
+  > rest_client : table \
+  > uri : string \
+  > headers : table \
+  > request json : string
   >
   > ###### RETURN :
   >
@@ -46,7 +51,9 @@ REST client for interfacing services which are within one LAN.
   >  
   > ###### PARAMETERS :
   >
-  > context, method properties, input object(containing the request_object)
+  > context : table \
+  > method properties : table \
+  > input object(containing the request_object) : table
   >
   > ###### RETURN :
   >
@@ -64,7 +71,9 @@ REST client for interfacing services which are within one LAN.
   >  
   > ###### PARAMETERS :
   >
-  > context object, service name, clear_cache_on_failure
+  > context object : table \
+  > service name : string \
+  > clear_cache_on_failure : boolean
   >
   > ###### RETURN :
   >
@@ -85,7 +94,7 @@ REST client for interfacing services which are within one LAN.
   >  
   > ###### PARAMETERS :
   >
-  > method properties
+  > method properties : string
   >
   > ###### RETURN :
   >
@@ -103,7 +112,8 @@ REST client for interfacing services which are within one LAN.
   >  
   > ###### PARAMETERS :
   >
-  > context, input object
+  > context : table \
+  > input object : table
   >
   > ###### RETURN :
   >
@@ -124,7 +134,9 @@ REST client for interfacing services which are within one LAN.
   >  
   > ###### PARAMETERS :
   >
-  > context, method_properties, response_json
+  > context : table \
+  > method_properties : string \
+  > response_json : table
   >
   > ###### RETURN :
   >
