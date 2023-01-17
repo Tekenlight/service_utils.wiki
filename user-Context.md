@@ -54,7 +54,8 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   >
   > ###### PARAMETERS :
   >
-  > user context, db_name.
+  > user context(connection object) : table
+  > name of the database : string
   >
   > ###### RETURN :
   >
@@ -70,7 +71,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   >
   > ###### PARAMETERS :
   >
-  > db_name
+  > database name : string
   >
   > ###### RETURN :
   >
@@ -86,7 +87,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   >
   > ###### PARAMETERS :
   >
-  > db_name
+  > database name : string
   >
   > ###### RETURN :
   >
@@ -102,7 +103,8 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   >
   > ###### PARAMETERS :
   >
-  > db_name, seq_name
+  > databse name : string
+  > sequence name : string
   >
   > ###### RETURN :
   >
@@ -119,7 +121,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   >
   > ###### PARAMETERS :
   >
-  > db_name
+  > db_name : string
   >
   > ###### RETURN :
   >
@@ -135,7 +137,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   >
   > ###### PARAMETERS :
   >
-  > db_name
+  > db_name : string
   >
   > ###### RETURN :
   >
