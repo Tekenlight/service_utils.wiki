@@ -54,7 +54,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   >
   > ###### PARAMETERS :
   >
-  > user context(connection object) : table
+  > user context(connection object) : table \
   > name of the database : string
   >
   > ###### RETURN :
@@ -103,7 +103,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   >
   > ###### PARAMETERS :
   >
-  > databse name : string
+  > databse name : string \
   > sequence name : string
   >
   > ###### RETURN :
@@ -130,7 +130,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   > ###### ERROR :
   >
   > self and db_name should not be nil.
-- ## get_sysdate:
+- ### get_sysdate:
   > ###### DESCRIPTION :
   >
   > The get_sysdate() function returns the current date from a database.
