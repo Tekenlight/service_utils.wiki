@@ -59,5 +59,5 @@
  > ##### RETURN :
  > true or false and error message
  > ##### ERROR : 
- > Record not found for <key_column>.
- > [<Database>.<table>] does not support soft delete(If the table does not have the option for soft delete)
+ > Record not found for <key_column>. \
+ > [\<Database\>.\<table\>] does not support soft delete(If the table does not have the option for soft delete)
