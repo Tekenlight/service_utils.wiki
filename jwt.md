@@ -6,7 +6,9 @@
  > It encodes the data based on the algorithm that has been passed in the argument.
  > Default algorithm is HS256.
  > ##### PARAMETERS :
- > data, key , alg(algorithm)
+ > data to be encoded : table \
+ > key : string \
+ > alg(algorithm) : string
  > ##### RETURN :
  > encoded data or nil.
  > ##### ERROR : 
@@ -19,7 +21,9 @@
  >  Token consists of 3 parts namely : the header, the body and signature . It splits the
  >  data into these 3 parts and returns the decoded parts(parts are encoded in base64).
  > ##### PARAMETERS :
- > data, key, verify
+ > data : table \
+ > key : string \
+ > verify : boolean
  > ##### RETURN :
  > header, body, sig, token
  > ##### ERROR : 
@@ -31,7 +35,11 @@
  >  This function validates a jwt token. It returns true if all the checks are passed
  >  otherwise this function will return false along with the error message.
  > ##### PARAMETERS :
- > header, body, signature, key, token
+ > header : table \
+ > body : table \
+ > signature : table \
+ > key : string \
+ > token : table
  > ##### RETURN :
  > returns true/false, {Error Message}
  > ##### ERROR : 
@@ -50,7 +58,9 @@
  > deserialize the data based on the key. Then if the caller passed verify as true then
  > it validates the token through function “valid”.
  > ##### PARAMETERS : 
- > data, key , verify
+ > data : table \ 
+ > key : string \
+ > verify : boolean
  > ##### RETURN : 
  > body, header, sig(signature)
  > ##### ERROR : 
