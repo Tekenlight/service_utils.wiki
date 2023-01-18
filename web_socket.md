@@ -34,12 +34,12 @@ web_socket is a class to connect fresh and accept incoming websocket connection 
   > ###### PARAMETERS :
   >
   > input : table, containing following elements : \
-  > * input.url : string \
-  > * input.credentials : table \
-  > * input.msg_handler : string \
-  > * input.hdrs : table \
-  > * input.external : boolean \
-  > * input.secure : string \
+  > * input.url : string
+  > * input.credentials : table
+  > * input.msg_handler : string
+  > * input.hdrs : table
+  > * input.external : boolean
+  > * input.secure : string
   > * input.timeout : number
   > 
   > ###### RETURN :
@@ -52,4 +52,4 @@ web_socket is a class to connect fresh and accept incoming websocket connection 
   > No Upgrade : websocket header in handshake response(response header does not contain Upgrade key or it's value is not equal to websocket). \
   > Invalid or missing Sec-WebSocket-Accept header in handshake response(response header does not contain Sec-WebSocket-Accept key or it's value is not equal to nonce).
 
-
+- #### ws.handle_msg :
