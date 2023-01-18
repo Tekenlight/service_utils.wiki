@@ -20,4 +20,6 @@ This utility provides single point of entry to all REST requests "handle_request
   > Unable to deduce Controller class name and/or method(if class_name or func is nil which is extracted from url parts). \
   > Unable to derserialize JSON, schema not specified. \
   > Null message received, while expecting one(If request object doesn't have record, while the request is expecting one). \
-  > Invalid error code returned <ret_status>.(When ret_status is not a number or 200 < ret < 500)
+  > Invalid error code returned <ret_status>.(When ret_status is not a number or 200 < ret < 500). \
+  > Protocal not supported.
+  > Protocol not supported in socket implementation.
