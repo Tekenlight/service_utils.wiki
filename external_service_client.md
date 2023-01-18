@@ -8,7 +8,7 @@ REST client for interfacing services across internet.
   >
   > ###### PARAMETERS :
   >
-  > input(object containing port number, url, secure(boolean)) : table \  
+  > input(object containing port number, url, secure(boolean)) : table
   >
   > ###### RETURN :
   >
