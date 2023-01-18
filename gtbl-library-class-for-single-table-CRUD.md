@@ -22,8 +22,8 @@ Library class to achieve single table CRUD operations
  > ##### RETURN :
  > object which is selected
  > ##### ERROR : 
- > Record not found for <params string>.
- > Parameter: <x> of <column> cannot be null.
+ > Record not found for \<params string\>. \
+ > Parameter: \<x\> of \<column\> cannot be null.
 
 * ### tao_factory.insert_using_meta : 
  > ##### DESCRIPTION :  
@@ -35,13 +35,37 @@ Library class to achieve single table CRUD operations
  > ##### RETURN :
  > true, nil, ret / false, message, ret
  > ##### ERROR : 
- > col_map, context, obj should be nil and should be a table.
- > connection should not be nil.
+ > col_map, context, obj should be nil and should be a table. \
+ > connection should not be nil. \
  > duplicate key value violates unique constraint(Value of key columns should not be duplicate)
 
-* ### tao.raw_update:
-* ### tao.update :
+* ### tao_factory.raw_update:
+ > ##### DESCRIPTION :  
+ > This function updates a record with the help of the statement from object retrieved from tao_factory.open.
+ > ##### PARAMETERS :
+ > context : table \
+ > object to be updated : table \
+ > columns mapping(optional) : table
+ > ##### RETURN :
+ > false, msg, ret / true, nil, ret
+ > ##### ERROR : 
+ > context, object, col_map(if present) should be a table. \
+ > \<db_schema\>.\<tbl_name\> : Error : Trying to update a non-exsitent version of the record (when the record is not present in the specified table)
+
 * ### tao.update_using_meta :
+ > ##### DESCRIPTION :  
+ > The function is same as the raw_update the only differnce here is that columns_mapping is calculated within the function with a help of a substitute parameter object_meta(containing reference to the element namespace and element in the xsd file of the module). 
+ > ##### PARAMETERS :
+ > context : table \
+ > object to be updated : table \
+ > object_meta(object containing element name, namespace etc) : table \
+ > connection : table
+ > ##### RETURN :
+ > false, msg, ret / true, nil, ret
+ > ##### ERROR : 
+ > context, object, object_meta should be a table. \
+ > \<db_schema\>.\<tbl_name\> : Error : Trying to update a non-exsitent version of the record (when the record is not present in the specified table)
+
 * ### tao.delete : 
 * ### tao.logdel : 
 * ### tao.undelete :
