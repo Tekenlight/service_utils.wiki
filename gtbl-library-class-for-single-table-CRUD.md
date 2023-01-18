@@ -52,7 +52,7 @@ Library class to achieve single table CRUD operations
  > context, object, col_map(if present) should be a table. \
  > \<db_schema\>.\<tbl_name\> : Error : Trying to update a non-exsitent version of the record (when the record is not present in the specified table)
 
-* ### tao.update_using_meta :
+* ### tao_factory.update_using_meta :
  > ##### DESCRIPTION :  
  > The function is same as the raw_update the only differnce here is that columns_mapping is calculated within the function with a help of a substitute parameter object_meta(containing reference to the element namespace and element in the xsd file of the module). 
  > ##### PARAMETERS :
@@ -64,9 +64,43 @@ Library class to achieve single table CRUD operations
  > false, msg, ret / true, nil, ret
  > ##### ERROR : 
  > context, object, object_meta should be a table. \
- > \<db_schema\>.\<tbl_name\> : Error : Trying to update a non-exsitent version of the record (when the record is not present in the specified table)
+ > \<db_schema\>.\<tbl_name\> : Error : Trying to update a non-exsitent version of the record.
 
-* ### tao.delete : 
-* ### tao.logdel : 
-* ### tao.undelete :
-* ### tao.get_list : 
+* ### tao_factory.delete : 
+ > ##### DESCRIPTION :  
+ > This function deletes a particular record which has been sent in the parameter and the table containing the record enables physical deletion of the record in its table defination.  
+ > ##### PARAMETERS :
+ > context : table \
+ > object to be deleted : table \
+ > connection : table
+ > ##### RETURN :
+ > false, msg, ret / true, nil, ret
+ > ##### ERROR : 
+ > context and object should be a table. \
+ > \<db_schema\>.\<tbl_name\> : Error :Trying to delete a non existent or an older version of the record.
+
+* ### tao_factory.logdel : 
+ > ##### DESCRIPTION :  
+ > The function also deletes the record like tao_factory.delete, but not physically. This function turns the flag deleted of the record to true, hence logically deleting the record. Table with the option of soft delete has an extra column deleted(boolean).  
+ > ##### PARAMETERS :
+ > context : table \
+ > object to be deleted : table \
+ > connection : table
+ > ##### RETURN :
+ > false, msg, ret / true, nil, ret
+ > ##### ERROR : 
+ > context and object should be a table. \
+ > \<db_schema\>.\<tbl_name\> : Error :Error : Did not find the correct undeleted version of the record for logical delete.
+
+* ### tao_factory.undelete :
+ > ##### DESCRIPTION :  
+ > tao_factory.undelete logically undeletes the record which has been deleted previously by tao_factory.logdel  
+ > ##### PARAMETERS :
+ > context : table \
+ > object to be deleted : table \
+ > connection : table
+ > ##### RETURN :
+ > false, msg, ret / true, nil, ret
+ > ##### ERROR : 
+ > context and object should be a table. \
+ > \<db_schema\>.\<tbl_name\> : Error :Error : Did not find the correct deleted version of the record for logical undelete.
