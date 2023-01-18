@@ -24,8 +24,10 @@ REST client for interfacing services which are within one LAN.
 
   > ###### DESCRIPTION :
   >
-  > This is the main method that handles the request and returns the response from the server.
-  >  
+  > This is the main method that handles the request and returns the response from the server. Two more functions are same and calls core_transcieve, user can call any of the two function depending upon what all information is available: 
+  > * service_client:transcieve_using_client(context, inp, client)
+  > * service_client:transcieve(context, inp, clear_cache_on_failure)
+  >
   > ###### PARAMETERS :
   >
   > context object : table \
@@ -146,6 +148,3 @@ REST client for interfacing services which are within one LAN.
   >
   > method properties should be a table.
   > response_json should be a string and should not be nil.
-
-* ### service_client.transceive_using_client :
-* ### service_client.transceive :
