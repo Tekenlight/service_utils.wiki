@@ -2,7 +2,7 @@ Library class to achieve single table CRUD operations
 
 * ### tao_factory.open : 
  >  ##### DESCRIPTION :  
- > Based on the input database and table name returns an object which contains all the prepared statement for the table(includes statement for the executing CRUD for the table)
+ > Based on the input database and table name returns an object which contains all the prepared statement for the table(includes statement for executing CRUD for the table)
  > ##### PARAMETERS :
  > context : table \
  > database_name : string \
