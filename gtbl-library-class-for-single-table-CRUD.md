@@ -25,9 +25,9 @@ Library class to achieve single table CRUD operations
  > Record not found for <params string>.
  > Parameter: <x> of <column> cannot be null.
 
-* ### tao_factory.insert : 
+* ### tao_factory.insert_using_meta : 
  > ##### DESCRIPTION :  
- > Insert a record using the insert statement which is retrieved from object from tao_factory.open function.
+ > This function first maps all the columns of the table with the columns in KKK Insert a record using the insert statement which is retrieved from object from tao_factory.open function.
  > ##### PARAMETERS :
  > connection : table \
  > context : table \
@@ -39,7 +39,6 @@ Library class to achieve single table CRUD operations
  > connection should not be nil.
  > duplicate key value violates unique constraint(Value of key columns should not be duplicate)
 
-* ### tao.insert_using_meta :
 * ### tao.raw_update:
 * ### tao.update :
 * ### tao.update_using_meta :
