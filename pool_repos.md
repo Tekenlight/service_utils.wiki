@@ -30,70 +30,34 @@ sharable: boolean
 > pool: table, representative of a connection pool
 
 ## Operations on a pool
-### add_to_pool;
-
+### pool_repos:add_to_pool(name, ss);
 > ###### DESCRIPTION:
->
-> Adds a connection to the pool.
+> Adds a connection to the pool (identified by name).
 >
 > ###### PARAMETERS:
->
-> connection object: table \
-> name of the pool: string \
-> ss: handle to client socket
->
-> ###### RETURN:
->
-> \*adds a connection to the pool
->
-> ###### ERROR:
->
-> connection object should be a table and not nil \
-> connection_object.\_pool should be a userdata and not nil \
-> name of the pool should be a string and not nil \
-> ss should be a userdata and not nil \
-
-### get_from_pool;
-
-> ###### DESCRIPTION:
->
-> Gets a connection from the pool.
->
-> ###### PARAMETERS:
->
-> connection object: table \
-> name of the pool: string
->
-> ###### RETURN:
->
-> ss: handle to client socket
->
-> ###### ERROR:
->
-> connection object should be a table and not nil \
-> connection_object.\_pool should be a userdata and not nil \
-> Name should be a string and not nil \
-> connection_object.allow_sharing sharing should be true \
-
-### share_from_pool;
-
-> ###### DESCRIPTION:
->
-> Shares a connection from the pool.
->
-> ###### PARAMETERS:
->
-> connection object: table \
 > name: string
+> ss: userdata, handle to connected socket
+
+### pool_repos:get_from_pool(name);
+> ###### DESCRIPTION:
+> Gets a connection from the pool for exclusive usage of the caller.
+>
+> ###### PARAMETERS:
+> name: string, pool identifier
 >
 > ###### RETURN:
+> ss: userdata, handle to client socket
+
+### pool_repos:share_from_pool(name);
+> ###### DESCRIPTION:
+> Gets a connection from the pool for shared  usage by the caller.
+> The same socket handle can be shared by multiple threads.
+> This is useful in case of WEBSOCKET implementation of evlua, which
+> supports the same socket handle being concurrently used by more than one thread
 >
-> ss: handle to client socket
+> ###### PARAMETERS:
+> name: string, pool identifier
 >
-> ###### ERROR:
->
-> connection object should be a table and not nil \
-> connection_object.\_pool should be a userdata and not nil \
-> Name should be a string and not nil \ 
-> connection_object.allow_sharing sharing should be true \
+> ###### RETURN:
+> ss: userdata, handle to client socket
 
