@@ -15,7 +15,7 @@ repos_name: string
 sharable: boolean
 ```
 
-##Initialization of a new pool
+## Initialization of a new pool
 
 ### pool_repos_lib.new();
 
