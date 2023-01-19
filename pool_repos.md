@@ -1,90 +1,101 @@
-### <u> pool_repos : </u>
+### <u> pool_repos: </u>
 
-Provides a repository of named connection pools, currently used in websockets.
+A framework to manage multiple connection pools, hence the name pool respository.
+{ ( pool_name, pool) }, where each pool is a list of socket connection objects
 
-- ### add_to_pool :
+Synopsis
+```
+local pool_repos_lib = require('service_utils.common.pool_repos');
 
-  > ###### DESCRIPTION :
-  >
-  > Adds a connection to the pool.
-  >
-  > ###### PARAMETERS :
-  >
-  > connection object : table \
-  > name of the pool : string \
-  > ss : handle to client socket
-  >
-  > ###### RETURN :
-  >
-  > \*adds a connection to the pool
-  >
-  > ###### ERROR :
-  >
-  > connection object should be a table and not nil \
-  > connection_object.\_pool should be a userdata and not nil \
-  > name of the pool should be a string and not nil \
-  > ss should be a userdata and not nil \
+local pool_repos = pool_repos_lib.new(repos_name, sharable);
+repos_name: string
+sharable: boolean
+```
 
-- ### get_from_pool :
+##Initialization of a new pool
 
-  > ###### DESCRIPTION :
-  >
-  > Gets a connection from the pool.
-  >
-  > ###### PARAMETERS :
-  >
-  > connection object : table \
-  > name of the pool : string
-  >
-  > ###### RETURN :
-  >
-  > ss : handle to client socket
-  >
-  > ###### ERROR :
-  >
-  > connection object should be a table and not nil \
-  > connection_object.\_pool should be a userdata and not nil \
-  > Name should be a string and not nil \
-  > connection_object.allow_sharing sharing should be true \
+### pool_repos_lib.new();
 
-- ### share_from_pool :
+> ###### DESCRIPTION:
+> Creates a new pool of connections. By default allow_sharing flag is set to false(if not specified).
+>
+> ###### PARAMETERS:
+> poolname: string \
+> allow_sharing: boolean (true if user wants to enable sharing of connections in the pool)
+>
+> ###### RETURN:
+> pool: table, representative of a connection pool
+>
+> ###### ERROR:
+>
+> poolname should not be nil and should be a string \
+> allow_sharing should be a boolean value
 
-  > ###### DESCRIPTION :
-  >
-  > Shares a connection from the pool.
-  >
-  > ###### PARAMETERS :
-  >
-  > connection object : table \
-  > name : string
-  >
-  > ###### RETURN :
-  >
-  > ss : handle to client socket
-  >
-  > ###### ERROR :
-  >
-  > connection object should be a table and not nil \
-  > connection_object.\_pool should be a userdata and not nil \
-  > Name should be a string and not nil \ 
-  > connection_object.allow_sharing sharing should be true \
+## Operations on a pool
+### add_to_pool;
 
-- ### new :
+> ###### DESCRIPTION:
+>
+> Adds a connection to the pool.
+>
+> ###### PARAMETERS:
+>
+> connection object: table \
+> name of the pool: string \
+> ss: handle to client socket
+>
+> ###### RETURN:
+>
+> \*adds a connection to the pool
+>
+> ###### ERROR:
+>
+> connection object should be a table and not nil \
+> connection_object.\_pool should be a userdata and not nil \
+> name of the pool should be a string and not nil \
+> ss should be a userdata and not nil \
 
-  > ###### DESCRIPTION :
-  >
-  > Creates a new pool of connections. By default allow_sharing flag is set to false(if not specified).
-  >
-  > ###### PARAMETERS :
-  >
-  > poolname : string \
-  > allow_sharing : boolean(true if user wants to enable sharing of pool)
-  >
-  > ###### RETURN :
-  >
-  > pool
-  >
-  > ###### ERROR :
-  >
-  > poolname should not be nil and should be a string \
-  > allow_sharing should be a boolean value
+### get_from_pool;
+
+> ###### DESCRIPTION:
+>
+> Gets a connection from the pool.
+>
+> ###### PARAMETERS:
+>
+> connection object: table \
+> name of the pool: string
+>
+> ###### RETURN:
+>
+> ss: handle to client socket
+>
+> ###### ERROR:
+>
+> connection object should be a table and not nil \
+> connection_object.\_pool should be a userdata and not nil \
+> Name should be a string and not nil \
+> connection_object.allow_sharing sharing should be true \
+
+### share_from_pool;
+
+> ###### DESCRIPTION:
+>
+> Shares a connection from the pool.
+>
+> ###### PARAMETERS:
+>
+> connection object: table \
+> name: string
+>
+> ###### RETURN:
+>
+> ss: handle to client socket
+>
+> ###### ERROR:
+>
+> connection object should be a table and not nil \
+> connection_object.\_pool should be a userdata and not nil \
+> Name should be a string and not nil \ 
+> connection_object.allow_sharing sharing should be true \
+
