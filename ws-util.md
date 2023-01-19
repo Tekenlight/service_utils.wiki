@@ -17,9 +17,9 @@ It is  a class to close, ping, send and receive messages, access websockets from
   >
   > ###### ERROR :
   >
-  > connection object should be a table. \ 
+  > connection object should be a table. \
   > connection should have an element _ss(stream socket) which should not be nil. \
-  > msg should not be nil and should be a string. \
+  > msg should not be nil and should be a string.
 
 - #### ws.close :
   > ###### DESCRIPTION :
@@ -87,7 +87,7 @@ It is  a class to close, ping, send and receive messages, access websockets from
   >
   > ###### RETURN :
   >
-  > nil \
+  > nil
   >
   > ###### ERROR :
   >
