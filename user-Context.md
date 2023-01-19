@@ -1,6 +1,6 @@
 A lua class that contains access to the operating environment (user session, database connection) for an application service.
 
-The content of user_context help various infrastructural classes of service utils with easy-to-access information about the context of execution.
+The content of user_context helps various infrastructural classes of service utils with easy-to-access information about the context of execution.
 
 ## <u>Pagination feature:</u>
 
@@ -12,34 +12,16 @@ A request for a FRAME of records should have two header fields OFFSET and RECORD
 
 OFFSET: indicates the start index in the set of records of a database cursor, from where records have to be included.
 
-RECORDSPERFRAME: indicates the muber of records to be included in the output.
+RECORDSPERFRAME: indicates the number of records to be included in the output.
 
-### get_req_frame_num() :
+#### get_req_num_recs_per_frame() :
   > ###### DESCRIPTION :
   >
-  > This functions retreives the index of the frame to be fetched.
+  > Returns the number of records per frame as requested (default value: 1000). The value of the header field RECORDSPERFRAME when passed will be returned by this function
   >
   > ###### PARAMETERS :
   >
   > none
-  >
-  > ###### RETURN :
-  >
-  > req_frame_num
-  >
-  > ###### ERROR :
-  >
-  > self should not be nil and the type must be a table.
-
-- #### get_req_num_recs_frame :
-
-  > ###### DESCRIPTION :
-  >
-  > It returns the number of records per frame as requested (by default it is 1000).
-  >
-  > ###### PARAMETERS :
-  >
-  > nil
   >
   > ###### RETURN :
   >
@@ -77,7 +59,7 @@ RECORDSPERFRAME: indicates the muber of records to be included in the output.
   >
   > ###### RETURN :
   >
-  > nil
+  > none
   >
   > ###### ERROR :
   >
@@ -93,7 +75,7 @@ RECORDSPERFRAME: indicates the muber of records to be included in the output.
   >
   > ###### RETURN :
   >
-  > nil
+  > none
   >
   > ###### ERROR :
   >
