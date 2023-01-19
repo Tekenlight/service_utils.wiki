@@ -18,7 +18,7 @@ OFFSET: indicates the start index in the set of records of a database cursor, fr
 
 RECORDSPERFRAME: indicates the number of records to be included in the output.
 
-#### user_context.get_req_num_recs_per_frame(user_context):
+#### user_context.get_req_num_recs_per_frame(user_context);
 > ###### DESCRIPTION:
 >
 > Returns the number of records per frame as requested (default value: 1000). The value of the header field RECORDSPERFRAME when passed will be returned by this function
@@ -29,95 +29,85 @@ RECORDSPERFRAME: indicates the number of records to be included in the output.
 > ###### RETURN:
 > req_num_recs_per_frame: integer
 
-### user_context.get_connection(user_context, db_name):
-  > ###### DESCRIPTION:
-  > If as part of the function definition in IDL spec, a database connection is mentioned, a connection handle to that database will be made available in the user_context. The method get_connection, retrieves a connection handle for a given DB (db_name), provided it exists
-  >
-  > ###### PARAMETERS:
-  > user_context: table  
-  > db_name: string  
-  >
-  > ###### RETURN:
-  > conn: table, representative of the database connection in the module ev_postgres
+### user_context.get_connection(user_context, db_name);
+> ###### DESCRIPTION:
+> If as part of the function definition in IDL spec, a database connection is mentioned, a connection handle to that database will be made available in the user_context. The method get_connection, retrieves a connection handle for a given DB (db_name), provided it exists
+>
+> ###### PARAMETERS:
+> user_context: table  
+> db_name: string  
+>
+> ###### RETURN:
+> conn: table, representative of the database connection in the module ev_postgres, returns nil in case of a particular connection not being there
  
-### user_contect.commit(user_context, db_name):
-  > ###### DESCRIPTION:
-  >
-  > Commits the transaction in using the connection held against db_name in the user_context.
-  >
-  > ###### PARAMETERS:
-  > user_context: table  
-  > db_name: string  
-  >
-  > ###### RETURN:
-  > none
-  >
-  > ###### ERROR:
-  > Throws error (which can be caught via pcall) in case of any errors
+### user_contect.commit(user_context, db_name);
+> ###### DESCRIPTION:
+> Commits the transaction by using the connection held against db_name in the user_context.
+>
+> ###### PARAMETERS:
+> user_context: table  
+> db_name: string  
+>
+> ###### RETURN:
+> none
+>
+> ###### ERROR:
+> Throws error (which can be caught via pcall) in case of any errors
 
-### rollback:
-  > ###### DESCRIPTION:
-  >
-  > rollback() function is used to roll back the current transaction state if any error occurred during the execution of a transaction.
-  >
-  > ###### PARAMETERS:
-  >
-  > database name: string
-  >
-  > ###### RETURN:
-  >
-  > none
-  >
-  > ###### ERROR:
-  >
-  > self should not be nil. Db_name should not be nill
-- ### get_seq_nextval:
-  > ###### DESCRIPTION:
-  >
-  > The get_seq_nextval() function returns the next value in the sequence for that particular database and table by checking the current transaction state.
-  >
-  > ###### PARAMETERS:
-  >
-  > database name: string \
-  > sequence name: string
-  >
-  > ###### RETURN:
-  >
-  > next value of the sequence
-  >
-  > ###### ERROR:
-  >
-  > self ~= nil and type(self) == 'table'
-  > Db_name and seq_name should not be nil and should be a string
-### get_systimestamp:
-  > ###### DESCRIPTION:
-  >
-  > the get_systimestamp() function returns the current system timestamp of the server on which the server database instance is installed.
-  >
-  > ###### PARAMETERS:
-  >
-  > db_name: string
-  >
-  > ###### RETURN:
-  >
-  > system timestamp
-  >
-  > ###### ERROR:
-  >
-  > self and db_name should not be nil.
-### get_sysdate:
-  > ###### DESCRIPTION:
-  >
-  > The get_sysdate() function returns the current date from a database.
-  >
-  > ###### PARAMETERS:
-  >
-  > db_name: string
-  >
-  > ###### RETURN:
-  >
-  > system date
-  >
-  > ###### ERROR:
-  >
-  > self and db_name should not be nil.
+### user_contect.rollback(user_context, db_name);;
+> ###### DESCRIPTION:
+> Issues a rollback on a transaction in progress by using the connection held against db_name in the user_context.
+>
+> ###### PARAMETERS:
+> user_context: table  
+> db_name: string  
+>
+> ###### RETURN:
+> none
+>
+> ###### ERROR:
+> Throws error (which can be caught via pcall) in case of any errors
+
+### user_context.get_seq_nextval(user_context, db_name, seq_name);
+> ###### DESCRIPTION:
+> Fetches the next value from the sequece represnted by seq_name in the database specified by db_name
+>
+> ###### PARAMETERS:
+> user_context: table  
+> db_name: string  
+> seq_name: string  
+>
+> ###### RETURN:
+> value: integer
+>
+> ###### ERROR:
+> Throws error (which can be caught via pcall) in case of any errors
+
+### user_context.get_systimestamp(user_context, db_name);
+> ###### DESCRIPTION:
+> the get_systimestamp() function returns the current system timestamp of the server on which the database instance is running.
+>
+> ###### PARAMETERS:
+> user_context: table  
+> db_name: string
+>
+> ###### RETURN:
+> sys_time_stamp: userdata, a CDATA representation of time as implemented by lua_schema.date_utils
+>
+> ###### ERROR:
+> Throws error (which can be caught via pcall) in case of any errors
+
+### user_context.get_sysdate(user_context, db_name);
+> ###### DESCRIPTION:
+> the get_sysdate() function returns the current system date of the server on which the database instance is running.
+>
+> ###### PARAMETERS:
+> user_context: table  
+> db_name: string
+>
+> ###### RETURN:
+> sys_date: userdata, a CDATA representation of date as implemented by lua_schema.date_utils
+>
+> ###### ERROR:
+> Throws error (which can be caught via pcall) in case of any errors
+
