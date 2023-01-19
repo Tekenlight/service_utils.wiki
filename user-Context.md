@@ -24,7 +24,7 @@ RECORDSPERFRAME: indicates the number of records to be included in the output.
   > Returns the number of records per frame as requested (default value: 1000). The value of the header field RECORDSPERFRAME when passed will be returned by this function
   >
   > ###### PARAMETERS:
-  > user_context: table
+  > user_context: table  
   >
   > ###### RETURN:
   > req_num_recs_per_frame: integer
@@ -34,8 +34,8 @@ RECORDSPERFRAME: indicates the number of records to be included in the output.
   > If as part of the function definition in IDL spec, a database connection is mentioned, a connection handle to that database will be made available in the user_context. The method get_connection, retrieves a connection handle for a given DB (db_name), provided it exists
   >
   > ###### PARAMETERS:
-  > user_context: table
-  > db_name: string
+  > user_context: table  
+  > db_name: string  
   >
   > ###### RETURN:
   > conn: table, representative of the database connection in the module ev_postgres
@@ -46,11 +46,10 @@ RECORDSPERFRAME: indicates the number of records to be included in the output.
   > Commits the transaction in using the connection held against db_name in the user_context.
   >
   > ###### PARAMETERS:
-  > user_context: table
-  > db_name: string
+  > user_context: table  
+  > db_name: string  
   >
   > ###### RETURN:
-  >
   > none
   >
   > ###### ERROR:
