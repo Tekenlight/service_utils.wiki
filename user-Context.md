@@ -92,4 +92,9 @@ user_context = require('service_utils.common.user_context').new();
 
 ## Other things in the context
 
-* ### uid
+* ***uid*** : id of the user on behalf of whom the current function is being run.
+* ***module_path***: The first part of a lua_class_path (used as input to require), it is derived from the initial part of the request URL before class_name and method_name
+* ***access_token***: The JWT token that is returned as a result of processing incoming JWT from request
+* ***orig_token***: The JWT token passed as part of request header "X-Auth"
+* ***open_tbls***: List of tables that have been opened as part of current request processing, used in TAO
+
