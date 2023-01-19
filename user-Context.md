@@ -90,3 +90,6 @@ user_context = require('service_utils.common.user_context').new();
 > ###### ERROR:
 > Throws error (which can be caught via pcall) in case of any errors
 
+## Other things in the context
+
+* ### uid
