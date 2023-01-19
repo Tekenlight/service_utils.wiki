@@ -1,26 +1,29 @@
-### <u> user_context : </u>
+# <u> user_context : </u>
 
 A lua class that contains access to the operating environment (user session, database connection) for an application service.
 
-### <u>pagination :</u>
+The content of user_context help various infrastructural classes of service utils with easy-to-access information about the context of execution.
 
-It is a simple and effective way to make large amounts of content more manageable and user-friendly. Server-side pagination is appropriate for large data sets providing faster initial page load.
-Pagination is achieved in Server by using the variables OFFSET and FETCH.
+## <u>Pagination feature:</u>
 
-Whenever we fetch a FRAME , the FRAME contains an OFFSET and RECORDSPERFRAME
+It is a simple and effective way to make access to large record sets, more manageable.  
+Server-side pagination is needed to enable faster retrieval of initial/incremental parts of large data sets.  
+Pagination is achieved in service_utils by using the variables OFFSET and FETCH.
 
-OFFSET: tells the query where to start fetching records, or number of records to skip.value must be greater than or equal to 1.
+A request for a FRAME of records should have two header fields OFFSET and RECORDSPERFRAME, both integers
 
-RECORDSPERFRAME: tells the query how many records needed , starting at the point after OFFSET.
+OFFSET: indicates the start index in the set of records of a database cursor, from where records have to be included.
 
-- #### get_req_frame_num :
+RECORDSPERFRAME: indicates the muber of records to be included in the output.
+
+### get_req_frame_num() :
   > ###### DESCRIPTION :
   >
   > This functions retreives the index of the frame to be fetched.
   >
   > ###### PARAMETERS :
   >
-  > nil
+  > none
   >
   > ###### RETURN :
   >
@@ -29,6 +32,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   > ###### ERROR :
   >
   > self should not be nil and the type must be a table.
+
 - #### get_req_num_recs_frame :
 
   > ###### DESCRIPTION :
@@ -47,7 +51,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   >
   > self should not be nil and the type must be a table.
 
-- ### get_connection :
+### get_connection :
   > ###### DESCRIPTION :
   >
   > This is a function that forms and returns the connection to the database.
@@ -64,7 +68,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   > ###### ERROR :
   >
   > uc(user_context) should not be nil and should be a table Db_name should not be nil and should be a string. Uc.db_connections[db_name].conn should not be nil.
-- ## commit :
+### commit :
   > ###### DESCRIPTION :
   >
   > The commit() function is to save the current state of the database to the server. The database cannot regain its previous state after its execution of commit.
@@ -80,7 +84,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   > ###### ERROR :
   >
   > self should not be nil. Db_name should not be nil
-- ## rollback :
+### rollback :
   > ###### DESCRIPTION :
   >
   > rollback() function is used to roll back the current transaction state if any error occurred during the execution of a transaction.
@@ -114,7 +118,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   >
   > self ~= nil and type(self) == 'table'
   > Db_name and seq_name should not be nil and should be a string
-- ### get_systimestamp:
+### get_systimestamp:
   > ###### DESCRIPTION :
   >
   > the get_systimestamp() function returns the current system timestamp of the server on which the server database instance is installed.
@@ -130,7 +134,7 @@ RECORDSPERFRAME: tells the query how many records needed , starting at the point
   > ###### ERROR :
   >
   > self and db_name should not be nil.
-- ### get_sysdate:
+### get_sysdate:
   > ###### DESCRIPTION :
   >
   > The get_sysdate() function returns the current date from a database.
