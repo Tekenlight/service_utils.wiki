@@ -1,5 +1,3 @@
-# <u> user_context : </u>
-
 A lua class that contains access to the operating environment (user session, database connection) for an application service.
 
 The content of user_context help various infrastructural classes of service utils with easy-to-access information about the context of execution.
