@@ -1,7 +1,8 @@
 ### <u> pool_repos: </u>
 
 A framework to manage multiple connection pools, hence the name pool respository.
-{ ( pool_name, pool) }, where each pool is a list of socket connection objects
+{ ( name, repository) }, where each repository is a set of socket connection pools { (name, pool) }
+and a pool is a list of connected socket handles
 
 This framework depends upon the underlying evpoco library [evl pool repository](https://github.com/Tekenlight/evpoco/wiki/Client-Socket-Pool-Repository)
 
