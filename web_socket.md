@@ -33,7 +33,7 @@ web_socket is a class to connect fresh and accept incoming websocket connection 
   >
   > ###### PARAMETERS :
   >
-  > input : table, containing following elements : \
+  > input : table, containing following elements : 
   > * input.url : string
   > * input.credentials : table
   > * input.msg_handler : string
