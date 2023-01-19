@@ -7,28 +7,6 @@ The content of user_context helps various infrastructural classes of service uti
 user_context = require('service_utils.common.user_context').new();
 ```
 
-## <u>Pagination feature:</u>
-It is a simple and effective way to make access to large record sets, more manageable.  
-Server-side pagination is needed to enable faster retrieval of initial/incremental parts of large data sets.  
-Pagination is achieved in service_utils by using the variables OFFSET and FETCH.
-
-A request for a FRAME of records should have two header fields OFFSET and RECORDSPERFRAME, both integers
-
-OFFSET: indicates the start index in the set of records of a database cursor, from where records have to be included.
-
-RECORDSPERFRAME: indicates the number of records to be included in the output.
-
-#### user_context.get_req_num_recs_per_frame(user_context);
-> ###### DESCRIPTION:
->
-> Returns the number of records per frame as requested (default value: 1000). The value of the header field RECORDSPERFRAME when passed will be returned by this function
->
-> ###### PARAMETERS:
-> user_context: table  
->
-> ###### RETURN:
-> req_num_recs_per_frame: integer
-
 ## Database related
 ### user_context.get_connection(user_context, db_name);
 > ###### DESCRIPTION:
