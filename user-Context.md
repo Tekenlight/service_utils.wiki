@@ -2,7 +2,7 @@ A lua class that contains access to the operating environment (user session, dat
 
 The content of user_context helps various infrastructural classes of service utils with easy-to-access information about the context of execution.
 
-Initialization
+## Initialization
 ```
 user_context = require('service_utils.common.user_context').new();
 ```
