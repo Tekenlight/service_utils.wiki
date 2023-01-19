@@ -6,7 +6,7 @@ web_socket is a class to connect fresh and accept incoming websocket connection 
 - #### ws.accept :
   > ###### DESCRIPTION :
   >
-  > This method accepts an incoming connection request.
+  > This method accepts an incoming connection request to upgrade a connection.
   >
   > ###### PARAMETERS :
   >
@@ -29,7 +29,7 @@ web_socket is a class to connect fresh and accept incoming websocket connection 
 - #### ws.connect :
   > ###### DESCRIPTION :
   >
-  > This function connects client-server on a port.
+  > This function upgrades a connection to websocket between client and server. 
   >
   > ###### PARAMETERS :
   >
@@ -53,3 +53,16 @@ web_socket is a class to connect fresh and accept incoming websocket connection 
   > Invalid or missing Sec-WebSocket-Accept header in handshake response(response header does not contain Sec-WebSocket-Accept key or it's value is not equal to nonce).
 
 - #### ws.handle_msg :
+  > ###### DESCRIPTION :
+  >
+  > This function is invoked at the receiver side. Since, websocket is a bidirectional full duplex function, both client and server can recieve messages. 
+  >
+  > ###### PARAMETERS :
+  > request, response
+  > 
+  > ###### RETURN :
+  > nil
+  >
+  > ###### ERROR :
+  >
+  > Invalid Op_Code(Op code in the accepted stream socket object is not equal to 0x09(frame_op_ping))
