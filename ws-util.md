@@ -89,7 +89,6 @@ It is  a class to close, ping, send and receive messages, access websockets from
   >
   > nil \
   >
-  >
   > ###### ERROR :
   >
   > connection object should not be nil and should be a table. \
