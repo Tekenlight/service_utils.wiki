@@ -3,6 +3,8 @@
 A framework to manage multiple connection pools, hence the name pool respository.
 { ( pool_name, pool) }, where each pool is a list of socket connection objects
 
+This framework depends upon the underlying evpoco library [evl pool repository](https://github.com/Tekenlight/evpoco/wiki/Client-Socket-Pool-Repository)
+
 Synopsis
 ```
 local pool_repos_lib = require('service_utils.common.pool_repos');
@@ -20,16 +22,11 @@ sharable: boolean
 > Creates a new pool of connections. By default allow_sharing flag is set to false(if not specified).
 >
 > ###### PARAMETERS:
-> poolname: string \
+> poolname: string  
 > allow_sharing: boolean (true if user wants to enable sharing of connections in the pool)
 >
 > ###### RETURN:
 > pool: table, representative of a connection pool
->
-> ###### ERROR:
->
-> poolname should not be nil and should be a string \
-> allow_sharing should be a boolean value
 
 ## Operations on a pool
 ### add_to_pool;
