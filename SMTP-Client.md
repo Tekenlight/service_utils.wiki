@@ -1,4 +1,5 @@
 This class enables a SMTP client to login to a SMTP server and send mesages through the server.
+Without an SMTP server, user cannot send your email to its destination. When user send message from email client, email messages get automatically converted into a string of codes and are transferred to SMTP server. There, the codes are processed accordingly, and the message is relayed to the correct email address. If there is no outbound SMTP server, then the email message cannot be sent to the recipient and could even get lost in the conversion process.
 
 - #### smtp_client_session.login : 
   > ###### DESCRIPTION :
