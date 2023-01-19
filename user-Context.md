@@ -29,6 +29,7 @@ RECORDSPERFRAME: indicates the number of records to be included in the output.
 > ###### RETURN:
 > req_num_recs_per_frame: integer
 
+## Database related
 ### user_context.get_connection(user_context, db_name);
 > ###### DESCRIPTION:
 > If as part of the function definition in IDL spec, a database connection is mentioned, a connection handle to that database will be made available in the user_context. The method get_connection, retrieves a connection handle for a given DB (db_name), provided it exists
