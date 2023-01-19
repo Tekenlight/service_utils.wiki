@@ -19,15 +19,15 @@ OFFSET: indicates the start index in the set of records of a database cursor, fr
 RECORDSPERFRAME: indicates the number of records to be included in the output.
 
 #### user_context.get_req_num_recs_per_frame(user_context):
-  > ###### DESCRIPTION:
-  >
-  > Returns the number of records per frame as requested (default value: 1000). The value of the header field RECORDSPERFRAME when passed will be returned by this function
-  >
-  > ###### PARAMETERS:
-  > user_context: table  
-  >
-  > ###### RETURN:
-  > req_num_recs_per_frame: integer
+> ###### DESCRIPTION:
+>
+> Returns the number of records per frame as requested (default value: 1000). The value of the header field RECORDSPERFRAME when passed will be returned by this function
+>
+> ###### PARAMETERS:
+> user_context: table  
+>
+> ###### RETURN:
+> req_num_recs_per_frame: integer
 
 ### user_context.get_connection(user_context, db_name):
   > ###### DESCRIPTION:
