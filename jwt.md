@@ -1,70 +1,68 @@
-### <u> JWT : </u> 
-#### A minimalist jwt class that generates, sign and verify jwt tokens.
+A minimalist jwt class that manages operations on a JWT token on the server side.  
+***encode, decode, deserialize, validat***
 
-* ### encode :
- >  ##### DESCRIPTION :  
- > It encodes the data based on the algorithm that has been passed in the argument.
- > Default algorithm is HS256.
- > ##### PARAMETERS :
- > data to be encoded : table \
- > key : string \
- > alg(algorithm) : string
- > ##### RETURN :
- > encoded data or nil.
- > ##### ERROR : 
- > Argument #1 must be table (data should be a table)  
- > Argument #2 must be string (Key should be a string)
+## Synopsis
+```
+local jwt = require('service_utils.jwt.luajwt');
+```
 
-* ### deserialize :
- >  ##### DESCRIPTION :  
- >  It is a function that as the name suggests deserializes data and returns the token.
- >  Token consists of 3 parts namely : the header, the body and signature . It splits the
- >  data into these 3 parts and returns the decoded parts(parts are encoded in base64).
- > ##### PARAMETERS :
- > data : table \
- > key : string \
- > verify : boolean
- > ##### RETURN :
- > header, body, sig, token
- > ##### ERROR : 
- > Argument #1 must be table (data should be a table)  
- > Argument #2 must be string (Key should be a string)
+### jwt.encode(data, key, [alg]);
+>  ##### DESCRIPTION:  
+> Serializes the session data in the form of a table into a string (concatenation of header and body JSON strings) and generates MAC (Machine Authentication Code) for  the string data using either the default hashing algorithm 'SHA256' or the one passed in the argument alg
+
+> ##### PARAMETERS:
+> data: table  
+> key: string, the key to be used in the MAC generation algorithm
+> alg: string, supported values are, 'HS256', 'HS384', 'HS512'
+
+> ##### RETURN:
+> jwt: string, nil in case of errors
+> msg: string, will contain value if jwt is nil
+
+### jwt.deserialize(data, key, [verify]);
+> ##### DESCRIPTION:  
+> Deserializes a JWT and returns a table containing the data within
+>
+> ##### PARAMETERS:
+> data: string, the encoded JWT string   
+> key: string, optional, must be present if verification is required  
+> verify: boolean, optional, the token will be verified with the key if true  
+>
+> ##### RETURN:
+> header, body, sig, token
  
- * ### valid :
- >  ##### DESCRIPTION :  
- >  This function validates a jwt token. It returns true if all the checks are passed
- >  otherwise this function will return false along with the error message.
- > ##### PARAMETERS :
- > header : table \
- > body : table \
- > signature : table \
- > key : string \
- > token : table
- > ##### RETURN :
- > returns true/false, {Error Message}
- > ##### ERROR : 
- > Invalid typ (header.type is nil or equal to “JWT”)
- > Invalid alg (header.alg is nil or is not a string)
- > exp must be number (body.exp is not a number)
- > nbf must be number (body.nbf is not a number)
- > Algorithm not supported (if header.alg is not supported)
- > Invalid Signature (if signature is invalid)
- > Not acceptable by exp (if os.time and body.exp >= body.exp)
- > Not acceptable by nbf (if body.nbf and os.time() < body.nbf)   
+### jwt.valid(header, body, sig, key, token);
+>  ##### DESCRIPTION:  
+>  Validates the input token for correctness
+> 
+> ##### PARAMETERS:
+> header: table, JWT header  
+> body: table, JWT body  
+> signature: string  
+> key: string  
+> token: table, array containing different parts of JWT  
+>
+> ##### RETURN:
+> valid: boolean
+> msg: error message in case valid is false
 
-* ### decode : 
- > ##### DESCRIPTION : 
- > This function uses above functions only. First it calls deserialize function to
- > deserialize the data based on the key. Then if the caller passed verify as true then
- > it validates the token through function “valid”.
- > ##### PARAMETERS : 
- > data : table \
- > key : string \
- > verify : boolean
- > ##### RETURN : 
- > body, header, sig(signature)
- > ##### ERROR : 
- > Union of valid and deserialize as these two functions are used in function decode.
+### jwt.decode(data, key, verify);
+> ##### DESCRIPTION: 
+> Decoding of the JWT token, will also validate the token if verify is true
+>
+> ##### PARAMETERS: 
+> data: string, JWT token  
+> key: string  
+> verify: boolean
+>
+> ##### RETURN: 
+> ***In case of successful decoding***
+> body: table  
+> header: table  
+> sig: string  
+> ***In case of unsuccessful decoding***
+> status: boolean  
+> msg: string  
 
 
 [back](https://github.com/Tekenlight/service_utils/wiki)
