@@ -37,6 +37,9 @@ sharable: boolean
 > ###### PARAMETERS:
 > name: string
 > ss: userdata, handle to connected socket
+>
+> ###### RETURN:
+> none
 
 ### pool_repos:get_from_pool(name);
 > ###### DESCRIPTION:
