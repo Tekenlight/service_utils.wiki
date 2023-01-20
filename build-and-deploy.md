@@ -20,6 +20,5 @@ Following are the directories and their corresponding operations :
   * src : Compiles the lua file and creates a directory for the files in build/src.
   * idl : Converts the xml file present in the idl folder into a lua file(Using tool gidl).
   * xsd : Converts the xsd file present in the xsd folder into a lua file(Using tool gidl).
-\
-* _The resultant structure of a repository is a subset of the following structure :_
- > > <img src="https://user-images.githubusercontent.com/94963990/212743345-7f944069-335c-4db4-94f4-3e441a71cb7d.png" alt="drawing" width="400" height="400"/>
+* #### _The resultant structure of a repository is a subset of the following structure :_
+  <img src="https://user-images.githubusercontent.com/94963990/212743345-7f944069-335c-4db4-94f4-3e441a71cb7d.png" alt="drawing" width="400" height="400"/>
