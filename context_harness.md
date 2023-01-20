@@ -5,6 +5,7 @@ Class to create a new operating context object, which is an input to all methods
 local harness = require('service_utils.unitt.harness');
 
 ```
+## Methods :
 
 * ### context_harness.prepare_uc :
 
