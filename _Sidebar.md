@@ -4,6 +4,7 @@
   * [pool_repos](https://github.com/Tekenlight/service_utils/wiki/pool_repos)
   * [msg_literals](https://github.com/Tekenlight/service_utils/wiki/msg_literals)
   * [password_generator](https://github.com/Tekenlight/service_utils/wiki/password_generator)
+  * [Randome number generator](https://github.com/Tekenlight/service_utils/wiki/utils)
 * **_[jwt](https://github.com/Tekenlight/service_utils/wiki/jwt)_**
 * **_[WS(Web Sockets)](https://github.com/Tekenlight/service_utils/wiki/Web-Sockets)_**
   * [web_socket](https://github.com/Tekenlight/service_utils/wiki/web_socket)
