@@ -1,5 +1,11 @@
 Class to create a new operating context object, which is an input to all methods implementing REST API.
 
+## Initialization : 
+```
+local harness = require('service_utils.unitt.harness');
+
+```
+
 * ### context_harness.prepare_uc :
 
   > ###### DESCRIPTION :
@@ -8,7 +14,7 @@ Class to create a new operating context object, which is an input to all methods
   >
   > ###### PARAMETERS :
   >
-  > databases connection params table : table \
+  > databases table(containing database name) : table \
   > module path : string \
   > jwt_token : string 
   >
