@@ -1,5 +1,3 @@
-## <u> pool_repos: </u>
-
 A framework to manage multiple connection pools, hence the name pool respository.
 { ( name, repository) }, where each repository is a set of socket connection pools { (name, pool) }
 and a pool is a list of connected socket handles
