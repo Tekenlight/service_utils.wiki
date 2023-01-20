@@ -12,7 +12,7 @@ local local pw_generator = require('service_utils.common.password_generator');
 > Generate random password every time using the combination of letters, number and symbols ("!","@","#","$","%","^","&","\*","/"). The length of the password generated is 10.
 >
 > ###### PARAMETERS:
-> nil
+> none
 >
 > ###### RETURN:
 > password: string
