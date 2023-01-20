@@ -1,10 +1,17 @@
 It is a tool to build executable code in a evlua repository and deploy the code to local or system repositories.
 Usage : \
  Just write following command in a evlua repository :
- > build \
- > deploy local \
- > or \
- > sudo deploy system 
+
+Local Deployment:
+```
+  build 
+  deploy local
+```
+System Deployment:
+```
+  build
+  sudo deploy system
+```
 
 * **Build** : The command build creates a make file(GNU make) which executes or generate lua code from xml files. \
 Following are the directories and their corresponding operations : 
