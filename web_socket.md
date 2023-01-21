@@ -52,7 +52,7 @@ Contains methods fresh connection and acceptance of upgrade requests and stub fo
 ### ws.handle_msg(request, response):
 > ##### DESCRIPTION:
 > This function is invoked at the receiver side, upon a new message arrival. Since, websocket is a bidirectional full duplex function, both client and server can recieve messages. 
-> This method is used by framework implementation and provides the initial and generic part of WEBSOCKET messsage processing (stub)
+> This method is used by framework implementation and provides the initial and generic part of WEBSOCKET messsage processing (stub). It calls appropriate lua class and method based on what is specified during connection or as part of URL in the server side
 >
 > ##### PARAMETERS:
 > request: userdata([httpsreq](https://github.com/Tekenlight/evpoco/wiki/Request-handling))  
