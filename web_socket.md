@@ -24,43 +24,42 @@ Contains methods fresh connection and acceptance of upgrade requests and stub fo
 > Missing Sec-WebSocket-Key in handshake request(if Sec-WebSocket key is not present in the request).   
 > Path empty: Unable to deduce message handler(if the request does not have a url or is nil).
 
-### ws.connect():
+### ws.connect(inputs):
 > ##### DESCRIPTION:
->
-> This function upgrades a connection to websocket between client and server. 
+> This function upgrades a HTTP session to WEBSOCKET
 >
 > ##### PARAMETERS:
->
 > input: table, containing following elements: 
-> * input.url: string
-> * input.credentials: table
-> * input.msg_handler: string
-> * input.hdrs: table
-> * input.external: boolean
-> * input.secure: string
-> * input.timeout: number
+> * input.url: string, this also specifies the path of the WEBSOCKET message handler on server side
+> * [input.msg_handler]: string, the message handler class on the client side.
+> * input.hdrs: table, additional request headers
+> * input.external: boolean, meaning if the URL is outside the implementation of product services
+> * input.secure: boolean, if HTTPS should be used
+> * input.timeout: number, connection timeout
 > 
 > ##### RETURN:
-> connection table, response status, response headers
+> connection: table   
+> response: status   
+> hdrs: table, response headers  
+> In case of any error connection will be returned as nil and the second return value will have the message
 >
 > ##### ERROR:
->
 > Assertions: all the above parameters should be not nil and should be of correct type.   
 > No Connection: Upgrade header in handshake response(response header does not contain Connection key or it's value is not equal to Upgrade).   
 > No Upgrade: websocket header in handshake response(response header does not contain Upgrade key or it's value is not equal to websocket).   
 > Invalid or missing Sec-WebSocket-Accept header in handshake response(response header does not contain Sec-WebSocket-Accept key or it's value is not equal to nonce).
 
-### ws.handle_msg():
+### ws.handle_msg(request, response):
 > ##### DESCRIPTION:
->
-> This function is invoked at the receiver side. Since, websocket is a bidirectional full duplex function, both client and server can recieve messages. 
+> This function is invoked at the receiver side, upon a new message arrival. Since, websocket is a bidirectional full duplex function, both client and server can recieve messages. 
+> This method is used by framework implementation and provides the initial and generic part of WEBSOCKET messsage processing (stub)
 >
 > ##### PARAMETERS:
-> request, response
+> request: userdata([httpsreq](https://github.com/Tekenlight/evpoco/wiki/Request-handling))  
+> response: userdata([httpsresp](https://github.com/Tekenlight/evpoco/wiki/Response-handling))  
 > 
 > ##### RETURN:
-> nil
+> none
 >
 > ##### ERROR:
->
 > Invalid Op_Code(Op code in the accepted stream socket object is not equal to 0x09(frame_op_ping))
