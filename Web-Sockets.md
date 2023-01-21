@@ -10,7 +10,7 @@ Facility to specify lua classes is there to enable calling of specified lua meth
 **Note**: that this class has to be stateless, i.e. it can only be a collection of related methods and not contain any global state, because the lua_State within which handler instance is present may get terminated and a new lua_State may be used in subsequent processing of requests. All
    state related information must be persisted in order to be availbale in processing of subsequent messages
 2. Similarly on the client side, it is possible to specify a message handler, which deals with various events that take place on a WEBSOCKET
-3. The following frame Opcodes are supported TEXT(0x01), BINARY(0x02), CLOSE(0x08), PING(0x09), PONG(0x0a) and the folloing are not CONT(0x00), BITMASK(0x0f), RAW (0x100). NB: Continuation frames are not supported, complete data has to be sent in a single message.
+3. The following frame Opcodes are supported TEXT(0x01), BINARY(0x02), CLOSE(0x08), PING(0x09), PONG(0x0a) and the folloing are not CONT(0x00), BITMASK(0x0f), RAW (0x100). NB: Continuation frames are not supported, complete data has to be sent in a single frame.
 
 Lifecycle methods such as connect and accept are impletemented in the lua class **web_socke** and operations are impletemented in the lua class **ws_util**
 
