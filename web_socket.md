@@ -11,8 +11,8 @@ Contains methods fresh connection and acceptance of upgrade requests and stub fo
 >
 > ##### PARAMETERS:
 >
-> request: userdata(httpsreq)  
-> response: userdata(httpsresp)  
+> request: userdata([httpsreq](https://github.com/Tekenlight/evpoco/wiki/Request-handling))  
+> response: userdata([httpsresp](https://github.com/Tekenlight/evpoco/wiki/Response-handling))  
 > user_context: table, [User context](https://github.com/Tekenlight/service_utils/wiki/user-Context)  
 >
 > ##### RETURN:
