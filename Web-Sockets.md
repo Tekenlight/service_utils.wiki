@@ -1,7 +1,7 @@
 WS(Web Sockets): 
 
 A module providing acces to WEBSOCKET protocol to evlua platform.  
-This provides a nearly complete implementation of [RFC 6455](https://datatracker.ietf.org/doc/html/draft-ietf-hybi-thewebsocketprotocol-17).  
+This provides a partially complete implementation of [RFC 6455](https://datatracker.ietf.org/doc/html/draft-ietf-hybi-thewebsocketprotocol-17).  
 Given a live HTTP session, the interface provides API to upgrade connetion to WEBSOCKET as well as handle the request for upgrade coming from the client.
 
 Facility to specify lua classes is there to enable calling of specified lua methods when different events take place 
