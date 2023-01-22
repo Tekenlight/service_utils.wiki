@@ -6,6 +6,14 @@ Contains methods fresh connection and acceptance of upgrade requests and stub fo
 local ws = require('service_utils.WS.web_socket');
 ```
 
+### ws_connection:
+A lua class that encapsulates an underlying ss (stream socket) and a set of properties specific to a websocket, viz
+* ss
+* host
+* port
+* is_TLS
+* message handler
+
 ## Methods
 ### ws.accept(request, response, uc):
 > ##### DESCRIPTION:
