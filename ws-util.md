@@ -41,17 +41,11 @@ local ws_util = require("service_utils.WS.ws_util");
 > Sends a string message over an establised WEBSOCKET
 >
 > ###### PARAMETERS:
-> conn: table, [established WEBSOCKET](https://github.com/Tekenlight/service_utils/wiki/web_socket#ws_connection)
+> conn: table, [web_socket connection](https://github.com/Tekenlight/service_utils/wiki/web_socket#ws_connection)
 > msg: string
 >
 > ###### RETURN:
 > meta_data: table, containing details of the message sent
->
-> ###### ERROR:
->
-> connection object should be a table.   
-> connection should have an element ss (stream socket) which should not be nil.   
-> msg should not be nil and should be a string.
 
 ### ws.close;
 > ###### DESCRIPTION:
@@ -125,4 +119,4 @@ local ws_util = require("service_utils.WS.ws_util");
 >
 > connection object should not be nil and should be a table.   
 > name of the connection should not be nil and should be a string.   
-> connection._ss(stream socket) should be a userdata and should not be nil
+> connection.\_ss(stream socket) should be a userdata and should not be nil
