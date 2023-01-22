@@ -1,6 +1,6 @@
-## Synopsis
 Implementation of lifecylce methods of the evlua websocket module
 
+## Synopsis
 Contains methods fresh connection and acceptance of upgrade requests and stub for processing of incoming frames on server side
 ```
 local ws = require('service_utils.WS.web_socket');
