@@ -6,9 +6,19 @@ local ws_util = require("service_utils.WS.ws_util");
 ```
 
 
+## Data related Methods
+### ws.recv_frame(conn);
+> ###### DESCRIPTION:
+> Receives a frame of data from a connected WEBSOCKET
+>
+> ###### PARAMETERS:
+> conn: table, [web_socket connection](https://github.com/Tekenlight/service_utils/wiki/web_socket#ws_connection)
+>
+> ###### RETURN:
+> msg: table, containing the following fields of significance
+> * buf: userdata, memory buffer with received bytes from WEBSOCKET
+> * payload_len: integer, size of data in buf
 
-
-## Methods
 ### ws.send_frame(inp);
 > ###### DESCRIPTION:
 > Sends a frame of data over a connected WEBSOCKET
@@ -23,19 +33,6 @@ local ws_util = require("service_utils.WS.ws_util");
 > ###### RETURN:
 > inp: table, The input table is updated with more information and returned
 
-
-### ws.recv_frame(conn);
-> ###### DESCRIPTION:
-> Receives a frame of data from a connected WEBSOCKET
->
-> ###### PARAMETERS:
-> conn: table, [web_socket connection](https://github.com/Tekenlight/service_utils/wiki/web_socket#ws_connection)
->
-> ###### RETURN:
-> msg: table, containing the following fields of significance
-> * buf: userdata, memory buffer with received bytes from WEBSOCKET
-> * payload_len: integer, size of data in buf
-
 ### ws.send_msg(conn, msg);
 > ###### DESCRIPTION:
 > Sends a string message over an establised WEBSOCKET
@@ -47,42 +44,29 @@ local ws_util = require("service_utils.WS.ws_util");
 > ###### RETURN:
 > meta_data: table, containing details of the message sent
 
-### ws.close;
+### ws.close(conn);
 > ###### DESCRIPTION:
 >
-> This method closes a particular connection between hosts.
+> Closes the given WEBSOCKET
 >
 > ###### PARAMETERS:
->
-> connection(can be retrieved using function ws_util.get_ws_from_pool) : table
+> conn: table, [web_socket connection](https://github.com/Tekenlight/service_utils/wiki/web_socket#ws_connection)
 >
 > ###### RETURN:
->
-> returns object(containing information such as size of msg, flags, use_mask_flag etc): table
->
-> ###### ERROR:
->
-> connection object should be a table.
+> send_meta: table, metatada of the message sent to peer for closing the WEBSOCKET session
 
-### ws.ping;
+### ws.ping(conn, [payload]);
 > ###### DESCRIPTION:
->
-> The function enables either of the host to send a ping to the other, in return that host(client/server) recieves a pong. And, hence both the client and server will be assured that the connection is intact. 
+> Sends a ping frame along with a given string payload
 >
 > ###### PARAMETERS:
->
-> connection(can be retrieved using function ws_util.get_ws_from_pool) : table   
-> payload: string
+> conn: table, [web_socket connection](https://github.com/Tekenlight/service_utils/wiki/web_socket#ws_connection)
+> [payload]: string, optional
 >
 > ###### RETURN:
->
-> returns object(containing information such as size of msg, flags, use_mask_flag etc): table
->
-> ###### ERROR:
->
-> connection object should be a table.   
-> payload must be a string.
+> send_meta: table, metatada of the message sent to peer for closing the WEBSOCKET session
 
+## Methods to help manage WEBSOCKETS in a pool
 ### ws_util.get_ws_from_pool;
 > ###### DESCRIPTION:
 >
