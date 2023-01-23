@@ -19,11 +19,35 @@ It is expected that the interface to the service is available as an IDL spec and
 > Any error handling is done, within
 >
 > #### PARAMETERS:
-> client: table   
-> headers: table   
-> input: table
+> client: table returned by the function [external_service_client.make_connection](https://github.com/Tekenlight/service_utils/wiki/external_service_client#external_service_clientmake_connectioninp)    
+> headers: table, a set of header field names and values, to be passed to the end point   
+> inp: table, containing fields {product_name, module_name, class_name, method_name, request_obj }   
+>        request\_obj if present will get serialized to JSON based on schema specified in the IDL
 >
 > #### RETURN:
-> function status, response object, http_status, headers, client
+> status: boolean, true if successful, false otherwise  
+> obj: Response deserialized table (based on schema)  
+> hdrs: Response headers  
+> client: the service client object used for sending and receiving the messages, returned for the purposes of caching if any   
+
+
+### external_service_client.transceive_using_client(context, inp, client);
+> #### DESCRIPTION:
+> Manages the sending of request and receiving of response to a REST endpoint using the client passed
+> Any error handling is done, within
+>
+> #### PARAMETERS:
+> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)  
+> inp: table, containing fields {product_name, module_name, class_name, method_name, request_obj }   
+> client: table returned by the function [external_service_client.make_connection](https://github.com/Tekenlight/service_utils/wiki/external_service_client#external_service_clientmake_connectioninp)    
+>        request\_obj if present will get serialized to JSON based on schema specified in the IDL
+>
+> #### RETURN:
+> status: boolean, true if successful, false otherwise  
+> obj: Response deserialized table (based on schema)  
+> http_status: integer, one of 200, 300, 400, 500 series  
+> hdrs: Response headers  
+> client: the service client object used for sending and receiving the messages, returned for the purposes of caching if any   
+
 
 
