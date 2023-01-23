@@ -1,8 +1,9 @@
 Tool to specify as well as generate REST API mapping. The Usage of the tool is as follows : 
 
- > Usage: gidl <interface_xml_file> [<output_directory>] \
- > for example : \
- > gidl idl/registrar/company.xml 
+```
+usage: gidl [-b 0/1] [-d <output_directory>] file
+```
+
 
 An idl file(.xml) is written to specify all the methods for a particular entity. This file is converted into lua file when user runs gidl
 
