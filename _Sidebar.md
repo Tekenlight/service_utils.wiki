@@ -9,7 +9,7 @@
 * **_[WS(Web Sockets)](https://github.com/Tekenlight/service_utils/wiki/Web-Sockets)_**
   * [web_socket](https://github.com/Tekenlight/service_utils/wiki/web_socket)
   * [ws_util](https://github.com/Tekenlight/service_utils/wiki/ws-util)
-* **_[email Client](https://github.com/Tekenlight/service_utils/wiki/SMTP-Client)_**
+* **_[email Client](https://github.com/Tekenlight/service_utils/wiki/email_client)_**
 * **_[schemarules](https://github.com/Tekenlight/service_utils/wiki/schemarules)_**
   * [gval](https://github.com/Tekenlight/service_utils/wiki/gval)
   * [Specifying API validations](https://github.com/Tekenlight/service_utils/wiki/schemarules-lib)
