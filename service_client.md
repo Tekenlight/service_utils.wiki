@@ -24,7 +24,7 @@ local service_client = require('service_utils.REST.external_service_client');
 > inp: table, containing members {product_name, module_name, class_name, method_name}   
 >
 > ###### RETURN
-> As definition of [idl spec](https://github.com/Tekenlight/service_utils/wiki/gidl)
+> As definition of [idl spec](https://github.com/Tekenlight/service_utils/wiki/gidl)  
 > method_properties: table  
 > interface_class: table
 >
