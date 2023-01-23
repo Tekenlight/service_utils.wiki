@@ -10,17 +10,32 @@ The usage of the tool is as follows :
  > \
  > gtbl BIOP_USER_PROFILE.xml biop/registrar build
 
-##### The element tags, attributes and namespaces that are permissable in table xml files and their possible values are as follows :
+Sample xml file : 
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<ns:tbldef xmlns:ns="http://evpoco.tekenlight.org/tbl_spec"
+                name="<tablename, e.g.BIOP_COMPANIES>" database_schema="<name of database schema, e.g. BIOP_ADMIN>" tablespace="<tablesace name, e.g. master>" package="<name of the package, e.g. biop.registrar.tbl>">
+    <columns soft_del="true/false" creation_fields="true/false" update_fields="true/false" internal_id="true/false">
+        <column name="<first column name, e.g. org_id>" type="<first column type, e.g. org_id_type>" key_column="true/false">
+            <doc>Documentation (if required)<doc/>
+        </column>
+        <column name="<second column name, e.g. org_name" type="<second column type, e.g. org_name_type>">
+            </doc>
+        </column>
+        <column name="<nth column name, e.g. city" type="<nth column type, e.g. ref_code_type>">
+            <doc/>
+        </column>
+    </columns>
+   
+    <indexes>
+        <index name="<name of the index, e.g. IDX_COMPANIES_ORG_NAME>" unique="true/false" tablespace="<name of the tablespace, e.g. master>">
+            <index_column name="org_name"/>
+            <index_column name="city"/>
+        </index>
+    </indexes>
+</ns:tbldef>
 
-| Elements | Child Elements | Attributes |
-|---|---|---|
-| tbldef | columns*, indexes | name*, database_schema*, tablespace*, package* |
-| columns* | column | internal_id*, soft_del*, creation_fields*, update_fields* |
-| column* | doc | name*, type*, key_column, default_value |
-| doc | N/A | N/A|
-| indexes | index | N/A |
-| index | index_column | name*, unique*, tablespace* | 
-| index_column |  N/A | name* |
+```
 
 Elements and attributes marked * are mandatory.
 
