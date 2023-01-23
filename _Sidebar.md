@@ -12,11 +12,11 @@
 * **_[SMTP Client](https://github.com/Tekenlight/service_utils/wiki/SMTP-Client)_**
 * **_[schemarules](https://github.com/Tekenlight/service_utils/wiki/schemarules)_**
   * [gval](https://github.com/Tekenlight/service_utils/wiki/gval)
-  * [library functions](https://github.com/Tekenlight/service_utils/wiki/schemarules-lib)
+  * [Specifying API validations](https://github.com/Tekenlight/service_utils/wiki/schemarules-lib)
 * **_[orm](https://github.com/Tekenlight/service_utils/wiki/orm)_**
   * [gtbl](https://github.com/Tekenlight/service_utils/wiki/gtbl)
-  * [library functions for single record](https://github.com/Tekenlight/service_utils/wiki/gtbl-library-class-for-single-record-CRUD)
-  * [library functions for single table](https://github.com/Tekenlight/service_utils/wiki/gtbl-library-class-for-single-table-CRUD)
+  * [TAO](https://github.com/Tekenlight/service_utils/wiki/gtbl-library-class-for-single-record-CRUD)
+  * [CRUD](https://github.com/Tekenlight/service_utils/wiki/gtbl-library-class-for-single-table-CRUD)
 * **_[db](https://github.com/Tekenlight/service_utils/wiki/db)_**
   * [client_parmas](https://github.com/Tekenlight/service_utils/wiki/client_params)
   * [ev_database](https://github.com/Tekenlight/service_utils/wiki/ev_database)
