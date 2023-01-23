@@ -7,7 +7,7 @@ This is vis-a-vis the class [external_service_client](https://github.com/Tekenli
 
 The services in this scheme are organized in 3 dimensions as product, module, class. A product can have 1 or more modules, a module can have 1 or more classes and each class has 1 or more methods.
 
-A given interaction with a service will be with a \<product\>.\<module\>.\<class\>.\<method\>, for example, "AAA.auth.credentials.validate_password". The corresponding URL for the service will be http(s)://.../AAA/auth/credentials/validate_password
+A given interaction with a service will be with a \<product\>.\<module\>.\<class\>.\<method\>, for example, "AAA.auth.credentials.validate_password". The corresponding URL for the service will be **http(s)://.../AAA/auth/credentials/validate_password**
 
 The services mentioned here are described using an interface language IDL, and the tool for generating the interface classes is [gidl](https://github.com/Tekenlight/service_utils/wiki/gidl)
 
