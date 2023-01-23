@@ -1,7 +1,9 @@
-Tool to specify as well as generate REST API mapping. The Usage of the tool is as follows : 
+Commandline tool theat generates REST API mapping to service_utils based lua classes
 
 ```
 usage: gidl [-b 0/1] [-d <output_directory>] file
+-b: build_mode be set to 0 or 1, when set to 1, the output will be written in appropriate package directory structure
+-d: when used an output directory can be specified where the output will be written
 ```
 
 
