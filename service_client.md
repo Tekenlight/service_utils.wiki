@@ -5,26 +5,29 @@ evlua platform provides a facility by which it is possible for each instance com
 
 This is vis-a-vis the class [external_service_client](https://github.com/Tekenlight/service_utils/wiki/external_service_client), which is used to make make REST calls to services which are outside of the local network.
 
+The services in this scheme are organized in 3 dimensions as product, module, class. A product can have 1 or more modules, a module can have 1 or more classes and each class has 1 or more methods.
+
+A given interaction with a service will be with a \<product\>.\<module\>.\<class\>.\<method\>, for example, "AAA.auth.credentials.validate_password". The corresponding URL for the service will be http(s)://.../AAA/auth/credentials/validate_password
+
+The services mentioned here are described using an interface language IDL, and the tool for generating the interface classes is [gidl](https://github.com/Tekenlight/service_utils/wiki/gidl)
+
 ```
 local service_client = require('service_utils.REST.external_service_client');
 ```
 
 ### service_client.get_interface_method_properties;
 > ###### DESCRIPTION
->
 > Returns interface class and method properties for a particular set of module name, class name, method name and product name.
 >  
 > ###### PARAMETERS
->
 > connection : table   
 > input object(module name, class name, method name, product name) : table
 >
 > ###### RETURN
->
-> method properties, interface class
+> method_properties,  
+> interface_class
 >
 > ###### ERROR
->
 > module name, class name, method name, product name should not be nil and should be a string.
 > Invalid method <class_name>.<method_name>(If the name of the method does not match).
 
