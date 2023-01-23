@@ -25,7 +25,7 @@ An idl file looks like :
 
         </documentation>
         <query_param namespace="<namespace of query field, e.g. http://primitives.biop.com>" name="<name of query field e.g. org_id>" mandatory="<true/false>"/>
-        <output namespace="<nampespace of output relation, e.g. http://composites.biop.com" name="company"/>
+        <output namespace="<nampespace of output relation, e.g. http://composites.biop.com>" name="<namespace, e.g. company>"/>
     </method>
 </ns:interface>
 
