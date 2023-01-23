@@ -11,16 +11,20 @@ An idl file(.xml) is written to specify all the methods for a particular entity.
 An idl file looks like : 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
-<ns:interface xmlns:ns="http://evpoco.tekenlight.org/idl_spec"
-    name="<class name of the service, e.g. company>" db_schema_name="<list of db names e.g. 'REGISTRAR', 'CONFIG'>" package="<Name of package, e.g. biop.registrar>">
+<ns:interface xmlns:ns="http://evpoco.tekenlight.org/idl_spec" name="<class name of the service, e.g. company>" db_schema_name="<list of db names e.g. 'REGISTRAR', 'CONFIG'>" package="<Name of package, e.g. biop.registrar>">
     <documentation>
+
         "Documentation for the idl file"
+
     </documentation>
+
     <method name="<name of the method, e.g. list" transactional="<true/false>" http_method="<GET/PUT/POST>">
         <documentation>
+
             "Documentation for the method"
+
         </documentation>
-        <query_param namespace="<namespace of query field, e.g. http://primitives.biop.com>" name="<name of query field e.g.       org_id>" mandatory="<true/false>"/>
+        <query_param namespace="<namespace of query field, e.g. http://primitives.biop.com>" name="<name of query field e.g. org_id>" mandatory="<true/false>"/>
         <output namespace="<nampespace of output relation, e.g. http://composites.biop.com" name="company"/>
     </method>
 </ns:interface>
