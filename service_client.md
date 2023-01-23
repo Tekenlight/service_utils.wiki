@@ -1,9 +1,7 @@
 ## Synposis
 REST client for interfacing services which are within a local network
 
-evlua platform provides a facility by which it is possible for each instance coming up to register the availablily of the services within the instance to a central REDIS cache. This cache acts as a mechanism to resolve URL information of services to host and port. The information here is subsequently used to acquire the IP and port of services in order to make TCP connections.
-
-This is vis-a-vis the class [external_service_client](https://github.com/Tekenlight/service_utils/wiki/external_service_client), which is used to make make REST calls to services which are outside of the local network.
+**Note**: The features implemented by the class [external_service_client](https://github.com/Tekenlight/service_utils/wiki/external_service_client), is used to make make REST calls to services which are outside of the local network.
 
 The services in this scheme are organized in 3 dimensions as product, module, class. A product can have 1 or more modules, a module can have 1 or more classes and each class has 1 or more methods.
 

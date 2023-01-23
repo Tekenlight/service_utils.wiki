@@ -1,6 +1,8 @@
 ##### REST
 Service utils makes it easy to develop, host and interface with REST service APIs. The features of REST module solve some of the repititive requirements of making service calls.
 
+evlua platform provides a facility by which it is possible for each instance coming up to register the availablily of the services within the instance to a central REDIS cache. This cache acts as a mechanism to resolve URL information of services to host and port. The information here is subsequently used to acquire the IP and port of services in order to make TCP connections.
+
 1. [controller](https://github.com/Tekenlight/service_utils/wiki/controller):  The controller acts as a server skeleton and is the single point of entry for all REST-HTTP requests. It provides for implementation of some of the repetitive requirements of all REST API implementations.
 	1. Routing of requests to correct implementation class
 	2. Authentication and authorization chekcs
