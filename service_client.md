@@ -15,17 +15,18 @@ The services mentioned here are described using an interface language IDL, and t
 local service_client = require('service_utils.REST.external_service_client');
 ```
 
-### service_client.get_interface_method_properties;
+### service_client.get_interface_method_properties(context, inp);
 > ###### DESCRIPTION
-> Returns interface class and method properties for a particular set of module name, class name, method name and product name.
+> Returns interface class and method properties for a particular service method identified by (product, module, class, method).
 >  
 > ###### PARAMETERS
-> connection : table   
-> input object(module name, class name, method name, product name) : table
+> context : table, [user_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)   
+> inp: table, containing members {product_name, module_name, class_name, method_name}   
 >
 > ###### RETURN
-> method_properties,  
-> interface_class
+> As definition of [idl spec](https://github.com/Tekenlight/service_utils/wiki/gidl)
+> method_properties: table  
+> interface_class: table
 >
 > ###### ERROR
 > module name, class name, method name, product name should not be nil and should be a string.
