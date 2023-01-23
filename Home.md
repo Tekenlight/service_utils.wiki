@@ -10,7 +10,7 @@ The library itself depends on a host of other libraries listed within this docum
 1. [common](https://github.com/Tekenlight/service_utils/wiki/Common)
 2. [jwt](https://github.com/Tekenlight/service_utils/wiki/jwt)
 3. [WS (Web Sockets)](https://github.com/Tekenlight/service_utils/wiki/Web-Sockets)
-4. [SMTP client](https://github.com/Tekenlight/service_utils/wiki/SMTP-Client)
+4. [email client](https://github.com/Tekenlight/service_utils/wiki/SMTP-Client)
 5. [schemarules](https://github.com/Tekenlight/service_utils/wiki/schemarules)
 6. [orm](https://github.com/Tekenlight/service_utils/wiki/orm)
 7. [db](https://github.com/Tekenlight/service_utils/wiki/db)
