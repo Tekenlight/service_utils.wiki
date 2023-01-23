@@ -30,7 +30,7 @@ local service_client = require('service_utils.REST.external_service_client');
 
 
 ### service_client.core_transcieve(context, inp, [clear_cache_on_failure]);
-> ##### DESCRIPTION
+> #### DESCRIPTION
 > Transmits (send) the request and receives the response, blocks until the response is available.
 > The method does the following
 > 1. Takes the service name and resolves it to host and ip using the REDIS service lookup
@@ -40,14 +40,14 @@ local service_client = require('service_utils.REST.external_service_client');
 > 5. The received response is handled (for any errors)
 > 6. Upon success the response body is deserialized to the schema (IDL spec)
 >
-> ##### PARAMETERS
+> #### PARAMETERS
 > context: table, [user_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)   
 > inp: table containing members {service_name, product, module, class, method}  
 >
-> ##### RETURN
+> #### RETURN
 > status, response_json, http_status, headers
 >
-> ##### ERROR
+> #### ERROR
 >
 > headers should be a table
 > uri and request json should be string
