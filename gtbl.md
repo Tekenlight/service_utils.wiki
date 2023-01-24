@@ -4,11 +4,12 @@ This tool specifically is used to convert a xml file defining a table into a lua
 This tool also creates a sql file to create the table in the database of postgresql.
 
 The usage of the tool is as follows : 
+```
+ usage: gtbl [-b 0/1] [-d <output_directory>] file
+ -b: build_mode be set to 0 or 1, when set to 1, the output will be written in appropriate package directory structure
+ -d: when used an output directory can be specified where the output will be written
 
- > Usage: gtbl <tbl_xml_file> <common_ref_module> [<output_directory>] \
- > for example :
- > \
- > gtbl BIOP_USER_PROFILE.xml biop/registrar build
+```
 
 Sample xml file : 
 ```
