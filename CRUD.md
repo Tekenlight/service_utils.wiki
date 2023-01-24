@@ -19,12 +19,13 @@ The caller instantiates a factory object and uses the factory to create table sp
 local single_crud = require('service_utils.orm.single_crud_factory');
 ```
 
-### signgle\_crud\_factory.open({msg\_ns, msg\_elem\_name, db\_name, tbl\_name});
+### signgle\_crud\_factory.new({msg\_ns, msg\_elem\_name, db\_name, tbl\_name});
 > #### DESCRIPTION:
 > Constructs the single record crud object for the specified table name in the specified db
 > 
 > #### PARAMETERS:
 > crud\_params: table, members are
+>               class\_name: string, name of the class calling the open method  
 >               msg\_ns: string, namespace of the element declaration in the schema  
 >               msg\_elem\_name: string, name of the element declaration in the schema  
 >               db\_name: string, name of the database   
@@ -41,44 +42,28 @@ local single_crud = require('service_utils.orm.single_crud_factory');
 A lua object created for a given table name and database
 
 ```
-local table_access_object = tao_factory.open(context, db_name, table_name);
+local table_access_object = signgle\_crud\_factory.new(context, db_name, table_name);
 ```
 
-### single\_crud\_object:select(context, ...);
+### single\_crud\_object:fetch(context, query_params);
 > #### DESCRIPTION:
-> Performs SELECT operation on the table using the key passed in the variable arguments of the function
+> Performs FETCH operation on the table using the key passed in the variable arguments of the function
 >
 > #### PARAMETERS:
 > context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
-> ...: vararg .Set of key columns passed in the same order as specified in the table spec, note key columns must not be nil  
+> query\_params: table, Set of key fields needed to perform the fetch operation
 >
 > #### RETURN:
-> record\_obj: table, if record is found the object is returned, else, nil is returned
-> error\_msg: string, nil if record is selected and error message in case of any error
+> status: boolean, true if successful
+> record\_obj: table, the record is returned in case of success, else second argument will bear the error message
 >
 > #### ERROR:
 > Throws exceptions if any
 
-### single\_crud\_object:selupd(context, ...);
-> #### DESCRIPTION:
-> Performs SELUPD operation on the table using the key passed in the variable arguments of the function
-> The selected record will be locked for update at the end of this operation.
->
-> #### PARAMETERS:
-> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
-> ...: vararg .Set of key columns passed in the same order as specified in the table spec, note key columns must not be nil  
->
-> #### RETURN:
-> record\_obj: table, if record is found the object is returned, else, nil is returned
-> error\_msg: string, nil if record is selected and error message in case of any error
->
-> #### ERROR:
-> Throws exceptions if any
 
-### single\_crud\_object:insert(context, obj);
+### single\_crud\_object:add(context, obj);
 > #### DESCRIPTION:
-> Inserts a record in the table
-> The columns in the table schema will be copied from the second argument based on the presence of the columns in the passed object. If a particular column is not present, that column will be NULL in the inserted record.
+> Performs ADD operation on the table using the key passed in the variable arguments of the function
 >
 > #### PARAMETERS:
 > context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
@@ -92,14 +77,13 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 > #### ERROR:
 > Duplicate Record found for <Key column>.
 
-### single\_crud\_object:updat(context, obj, col\_map);;
+### single\_crud\_object:modify(context, obj);
 > #### DESCRIPTION:
-> Updates a record in the table using the data in the 2nd argument (obj), the third argument is used to map the table column names with the attribute name as present in the obj (2nd argument)
+> Performs MODIFY operation on the table using the key passed in the variable arguments of the function
 >
 > #### PARAMETERS:
 > context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
 > obj: table, the lua object which is being used in the calling program  
-> col\_map: table, containing the map between table column names to attribute name (field path) in the obj  
 >
 > #### RETURN:
 > status: boolean, true if successful  
@@ -109,9 +93,9 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 > #### ERROR:
 > Any exceptions are thrown
 
-### single\_crud\_object:delete(context, obj);
+### single\_crud\_object:phydel(context, obj);
 > #### DESCRIPTION:
-> Deletes the specified record from the database table
+> Performs PHYSICAL DELETE operation on the table using the key passed in the variable arguments of the function
 >
 > #### PARAMETERS:
 > context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
@@ -123,11 +107,11 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 > ret: integer, 0 => where clause did not match any record, >0 => number of records deleted, -1 => error condition
 >
 > #### ERROR:
-> Record not found for <key\_column>.
+> Any exceptions are thrown
 
-### single\_crud\_object:logdel(context, obj);
+### single\_crud\_object:delete(context, obj);
 > #### DESCRIPTION:
-> Logically deletes (sets deleted flag to true) the specified record from the database table
+> Performs LOGICAL/PHYSICAL DELETE (based on table spec) operation on the table using the key passed in the variable arguments of the function
 >
 > #### PARAMETERS:
 > context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
@@ -135,15 +119,33 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 >
 > #### RETURN:
 > status: boolean, true if successful  
-> msg: string, if status is false (unsuccessful logdel) the error message is returned here  
+> msg: string, if status is false (unsuccessful delete) the error message is returned here  
 > ret: integer, 0 => where clause did not match any record, >0 => number of records deleted, -1 => error condition
 >
 > #### ERROR:
-> Record not found for <key\_column>.
+> Any exceptions are thrown
+
+### single\_crud\_object:logdel(context, obj);
+> #### DESCRIPTION:
+> Performs LOGICAL DELETE (based on table spec) operation on the table using the key passed in the variable arguments of the function, if logical delete is not possible, error is thrown
+>
+> #### PARAMETERS:
+> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
+> obj: table, the lua object which is being used in the calling program  
+>
+> #### RETURN:
+> status: boolean, true if successful  
+> msg: string, if status is false (unsuccessful delete) the error message is returned here  
+> ret: integer, 0 => where clause did not match any record, >0 => number of records deleted, -1 => error condition
+>
+> #### ERROR:
+> Any exceptions are thrown
+
+
 
 ### single\_crud\_object:undelete(context, obj);
 > #### DESCRIPTION:
-> Logically undeletes (sets deleted flag to false) the specified record from the database table
+> Performs UNDELETE (based on table spec) operation on the table using the key passed in the variable arguments of the function, if logical undelete is not possible, error is thrown
 >
 > #### PARAMETERS:
 > context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
@@ -155,7 +157,7 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 > ret: integer, 0 => where clause did not match any record, >0 => number of records deleted, -1 => error condition
 >
 > #### ERROR:
-> Record not found for <key\_column>.
+> Any exceptions are thrown
 
 
 
