@@ -38,8 +38,6 @@ Sample xml file :
 
 ```
 
-Elements and attributes marked * are mandatory.
-
 Each element and attribute is briefly defined below : 
 * **tbldef** : tbldef is the root element in the xml that holds all the columns and indexes.
   * name : This attribute takes the name for the table for which user is creating the xml file.
