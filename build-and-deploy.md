@@ -12,6 +12,41 @@ System Deployment:
   build
   sudo deploy system
 ```
+Build needs an input rockspec.lua file, which has user specifications for rockspec file for the particular module. The structure of input file is given below : 
+```
+local basic_file = {
+	product = "[<product_name>]",
+	package = "[<name_of_the_package>]",
+	version = "[<version, e.g. 0.1.0-1>]",
+	ref_common = "[<module where common files are kept, e.g. service_common>]",
+
+	description = {
+		summary = "<short summary for package>",
+		detailed = [["<detailed summary>"]],
+		license = "<License for the rock>",
+		homepage = "[<for, e.g https://github.com/BIOP/registrar>]"
+	},
+
+	dependencies = {
+                [<"Other rocks on which this package depends, One can specify the version also, for e.g.">]
+		"lua >= 5.3, < 5.5"
+	},
+
+	source = {
+		url = "[<source_url_of_lua_files, for e.g git://github.com/BIOP/registrar>]",
+		tag = "<tag>",
+	},
+
+	build = {
+		type = "builtin",
+		modules = {
+		}
+	}
+}
+
+return basic_file;
+```
+You can refer to [rockspec file](https://github.com/luarocks/luarocks/wiki/Creating-a-rock) to basic structure of rockspec file.
 
 * **Build** : The command build creates a make file(GNU make) which executes or generate lua code from xml files. \
 Following are the directories and their corresponding operations : 
