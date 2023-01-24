@@ -1,6 +1,6 @@
 An interface to achieve SELECT, INSERT, UPDATE and DELETE of a single record of a table in RDBMS (currently only Postgresql).
 
-It is required to develop a table spec (an XML complying to [table definition spec](https://github.com/Tekenlight/service_utils/wiki/tbldef))and run the tool gtbl. With this a set of lua classes get generated with SQL statements and other details.
+In order to use TAO, a table spec (an XML complying to [table definition spec](https://github.com/Tekenlight/service_utils/wiki/tbldef))  coded and the tool gtbl run with table-spec as argument. With this a set of lua classes get generated with SQL statements and other details
 
 TAO uses the generated lua classes to provide an inteface to the calling program.
 
@@ -90,7 +90,7 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 > #### ERROR:
 > Duplicate Record found for <Key column>.
 
-### table\_access\_object:updat(context, obj, col\_map);;
+### table\_access\_object:update(context, obj, col\_map);;
 > #### DESCRIPTION:
 > Updates a record in the table using the data in the 2nd argument (obj), the third argument is used to map the table column names with the attribute name as present in the obj (2nd argument)
 >
