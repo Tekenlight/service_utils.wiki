@@ -15,8 +15,8 @@
   * [Specifying API validations](https://github.com/Tekenlight/service_utils/wiki/schemarules-lib)
 * **_[orm](https://github.com/Tekenlight/service_utils/wiki/orm)_**
   * [gtbl](https://github.com/Tekenlight/service_utils/wiki/gtbl)
-  * [TAO](https://github.com/Tekenlight/service_utils/wiki/gtbl-library-class-for-single-record-CRUD)
-  * [CRUD](https://github.com/Tekenlight/service_utils/wiki/gtbl-library-class-for-single-table-CRUD)
+  * [TAO](https://github.com/Tekenlight/service_utils/wiki/TAO)
+  * [CRUD](https://github.com/Tekenlight/service_utils/wiki/CRUD)
 * **_[db](https://github.com/Tekenlight/service_utils/wiki/db)_**
   * [client_parmas](https://github.com/Tekenlight/service_utils/wiki/client_params)
   * [ev_database](https://github.com/Tekenlight/service_utils/wiki/ev_database)
