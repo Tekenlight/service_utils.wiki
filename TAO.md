@@ -29,14 +29,19 @@ local tao_factory = require('service_utils.orm.tao_factory');
 > table\_name: string, name of the table as specified in table spec.  
 >
 > #### RETURN:
-> true and object(single record) or false and error\_message
+> table\_access\_object: table, handle to perform operations on a single record of the specified table.   
+
 > #### ERROR: 
-> Record not found for <key\_column>.
+> Throws exception if anything goes wrong
 
 
+## table\_access\_object:
+A lua object created for a given table name and database
 
+```
+local table_access_object = tao_factory.open(context, db_name, table_name);
+```
 
-## Methods
 ### single\_crud.fetch:
 >  #### DESCRIPTION:  
 > It fetches single record out of a table inside a given database. It creates a postgresql statement based on the query\_params passed by the user and the primary key column
