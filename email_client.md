@@ -120,7 +120,7 @@ targetNamespace="http://evpoco.tekenlight.org" xmlns:ns="http://evpoco.tekenligh
 >
 > ###### PARAMETERS :
 > email\_service : string, currently only "gmail\_tls" is a valid value   
-> email\_message : table, the structure is as per email\_client in the above [XSD](https://github.com/Tekenlight/lua_schema)
+> email\_message : table, the structure is as per email\_client in the above [XSD](https://github.com/Tekenlight/service_utils/wiki/email_client#email-message-schema). Note: management of lua table using XSD schems is supported via [lua\_schema](https://github.com/Tekenlight/lua_schema)
 > 
 > ###### RETURN :
 > flag: boolean, true if successful, false otherwise  
