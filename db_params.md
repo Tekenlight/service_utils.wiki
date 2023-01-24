@@ -1,3 +1,4 @@
+## Sample database configuratoin in a product built using service\_utils
 ```
 local dbp = require('service_utils.db.client_params');
 
