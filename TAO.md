@@ -1,6 +1,13 @@
-#### Library class to achieve SELECT/INSERT/UPDATE/DELETE of one record of a table.
+An interface to achieve SELECT, INSERT, UPDATE and DELETE of a single record of a table in RDBMS (currently only Postgresql).
 
-* ### single_crud.fetch :
+Given a table spec (an XML complying to [table definition spec](https://github.com/Tekenlight/service_utils/wiki/tbldef)). One can run the tool gtbl and generate the classes that achieve DB operations.
+
+TAO uses the generated lua classes to provide an inteface to the calling program.
+
+
+
+
+### single_crud.fetch :
  >  ##### DESCRIPTION :  
  > It fetches single record out of a table inside a given database. It creates a postgresql statement based on the query_params passed by the user and the primary key column
  > ##### PARAMETERS :
@@ -12,7 +19,7 @@
  > ##### ERROR : 
  > Record not found for <key_column>.
 
-* ### single_crud.add :
+### single_crud.add :
  >  ##### DESCRIPTION :  
  > It adds single record into a table. It adds the given object and insert into a table of a given database by creating a query statement
  > ##### PARAMETERS :
@@ -24,7 +31,7 @@
  > ##### ERROR : 
  > Duplicate Record found for <Key column>.
 
-* ### single_crud.modify : 
+### single_crud.modify : 
  >  ##### DESCRIPTION :  
  > This function modifies a particular record by identifyng it through the input object's key_column and then changing all the updated
  > columns in the table. After the successful modification of the record the version of the record is increamented by 1.
@@ -37,7 +44,7 @@
  > ##### ERROR : 
  > Record not found for <key_column>.
 
-* ### single_crud.delete : 
+### single_crud.delete : 
  >  ##### DESCRIPTION :  
  > This function deletes the record physically or logically based on the soft_del attribute passed by the user in the xml file of the table.
  > ##### PARAMETERS :
@@ -49,7 +56,7 @@
  > ##### ERROR : 
  > Record not found for <key_column>.
 
-* ### single_crud.undelete : 
+### single_crud.undelete : 
  >  ##### DESCRIPTION :  
  > This function undeletes a record if the soft_delete is true in the table.
  > ##### PARAMETERS :
