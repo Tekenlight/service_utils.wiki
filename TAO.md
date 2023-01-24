@@ -19,7 +19,7 @@ The caller instantiates a factory object and uses the factory to create table sp
 local tao_factory = require('service_utils.orm.tao_factory');
 ```
 
-### tao\_factory.open(context, db\_name, table\_name)
+### tao\_factory.open(context, db\_name, table\_name);
 > #### DESCRIPTION:  
 > Constructs the table access object for the specified table name in the specified db
 > 
@@ -42,31 +42,53 @@ A lua object created for a given table name and database
 local table_access_object = tao_factory.open(context, db_name, table_name);
 ```
 
-### single\_crud.fetch:
->  #### DESCRIPTION:  
-> It fetches single record out of a table inside a given database. It creates a postgresql statement based on the query\_params passed by the user and the primary key column
+### table\_access\_object:select(context, ...);
+> #### DESCRIPTION:  
+> Performs SELECT operation on the table using the key passed in the variable arguments of the function
+>
 > #### PARAMETERS:
-> connection: table   
-> context(user\_context): table   
-> query\_params: table
+> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
+> ...: vararg .Set of key columns passed in the same order as specified in the table spec, note key columns must not be nil  
+>
 > #### RETURN:
-> true and object(single record) or false and error\_message
+> record\_obj: table, if record is found the object is returned, else, nil is returned
+> error\_msg: string, nil if record is selected and error message in case of any error
+>
 > #### ERROR: 
-> Record not found for <key\_column>.
+> Throws exceptions if any
 
-### single\_crud.add:
+### table\_access\_object:selupd(context, ...);
+> #### DESCRIPTION:  
+> Performs SELUPD operation on the table using the key passed in the variable arguments of the function
+> The selected record will be locked for update at the end of this operation.
+>
+> #### PARAMETERS:
+> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
+> ...: vararg .Set of key columns passed in the same order as specified in the table spec, note key columns must not be nil  
+>
+> #### RETURN:
+> record\_obj: table, if record is found the object is returned, else, nil is returned
+> error\_msg: string, nil if record is selected and error message in case of any error
+>
+> #### ERROR: 
+> Throws exceptions if any
+
+### table\_access\_object:insert(context, obj, col\_map);
 >  #### DESCRIPTION:  
 > It adds single record into a table. It adds the given object and insert into a table of a given database by creating a query statement
+>
 > #### PARAMETERS:
 > connection: table   
 > context(user\_context): table   
 > obj(object to be added): table
+>
 > #### RETURN:
 > true or false and error message
+>
 > #### ERROR: 
 > Duplicate Record found for <Key column>.
 
-### single\_crud.modify: 
+### table\_access\_object:modify;
 >  #### DESCRIPTION:  
 > This function modifies a particular record by identifyng it through the input object's key\_column and then changing all the updated
 > columns in the table. After the successful modification of the record the version of the record is increamented by 1.
@@ -79,7 +101,7 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 > #### ERROR: 
 > Record not found for <key_column>.
 
-### single\_crud.delete: 
+### table\_access\_object:delete;
 >  #### DESCRIPTION:  
 > This function deletes the record physically or logically based on the soft\_del attribute passed by the user in the xml file of the table.
 > #### PARAMETERS:
@@ -91,7 +113,7 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 > #### ERROR: 
 > Record not found for <key\_column>.
 
-### single\_crud.undelete: 
+### table\_access\_object:undelete;
 >  #### DESCRIPTION:  
 > This function undeletes a record if the soft\_delete is true in the table.
 > #### PARAMETERS:
@@ -103,3 +125,4 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 > #### ERROR: 
 > Record not found for <key\_column>.   
 > [\<Database\>.\<table\>] does not support soft delete(If the table does not have the option for soft delete)
+
