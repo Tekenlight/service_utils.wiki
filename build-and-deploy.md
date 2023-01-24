@@ -46,7 +46,7 @@ local basic_file = {
 
 return basic_file;
 ```
-You can refer to [rockspec file](https://github.com/luarocks/luarocks/wiki/Creating-a-rock) to basic structure of rockspec file.
+You can refer to [rockspec file](https://github.com/luarocks/luarocks/wiki/Creating-a-rock) for better understanding of basic structure of rockspec file.
 
 * **Build** : The command build creates a make file(GNU make) which executes or generate lua code from xml files. \
 Following are the directories and their corresponding operations : 
