@@ -26,7 +26,7 @@ local smtp_client_params = smtpp.new(p);
 return smtp_client_params;
 ```
 
-The below code snippet illustrates the initializationof email client
+### Initialization
 ```
 local smtp\_params = require('smtp\_params');
 local smtp\_conn\_params = smtp\_params.client\_params.INFO\_EMAIL\_CLIENT;
@@ -34,22 +34,6 @@ local smtp\_conn\_params = smtp\_params.client\_params.INFO\_EMAIL\_CLIENT;
 local email\_client = require(smtp\_conn\_params.handler);
 ```
 
-### email\_client:sendmail(email\_service, email\_message);
-> ###### DESCRIPTION :
-> Sends an email message to the destination. The message body
->
-> ###### PARAMETERS :
-> email\_service : string, currently only "gmail\_tls" is a valid value   
-> email\_message : table, the structure is as per [XSD](https://github.com/Tekenlight/lua_schema) in "Appendix A" below  
-> 
-> ###### RETURN :
-> flag: boolean, true if successful, false otherwise  
->
-> ###### ERROR :
-> Any exceptions can be caught using pcall/xpcall mechanism
-
-
-## Appendix A
 ### email message schema
 ```
 <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
@@ -127,3 +111,20 @@ targetNamespace="http://evpoco.tekenlight.org" xmlns:ns="http://evpoco.tekenligh
 	<xsd:element name="email_message" type="ns:email_message_type"/>
 </xsd:schema>
 ```
+
+## Methods
+
+### email\_client:sendmail(email\_service, email\_message);
+> ###### DESCRIPTION :
+> Sends an email message to the destination. The message body
+>
+> ###### PARAMETERS :
+> email\_service : string, currently only "gmail\_tls" is a valid value   
+> email\_message : table, the structure is as per email\_client in the above [XSD](https://github.com/Tekenlight/lua_schema)
+> 
+> ###### RETURN :
+> flag: boolean, true if successful, false otherwise  
+>
+> ###### ERROR :
+> Any exceptions can be caught using pcall/xpcall mechanism
+
