@@ -40,11 +40,10 @@ local email\_client = require(smtp\_conn\_params.handler);
 >
 > ###### PARAMETERS :
 > email\_service : string, currently only "gmail\_tls" is a valid value   
-> email\_message : table, containing data as per "Appendix A"
+> email\_message : table, the structure is as per [XSD](https://github.com/Tekenlight/lua_schema) in "Appendix A" below  
 > 
 > ###### RETURN :
->
->  true(successful message sent) and false otherwise.
+> flag: boolean, true if successful, false otherwise  
 >
 > ###### ERROR :
 > Any exceptions can be caught using pcall/xpcall mechanism
