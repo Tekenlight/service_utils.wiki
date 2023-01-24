@@ -1,8 +1,18 @@
 An interface to achieve SELECT, INSERT, UPDATE and DELETE of a single record of a table in RDBMS (currently only Postgresql).
 
-Given a table spec (an XML complying to [table definition spec](https://github.com/Tekenlight/service_utils/wiki/tbldef)). One can run the tool gtbl and generate the classes that achieve DB operations.
+It is required to develop a table spec (an XML complying to [table definition spec](https://github.com/Tekenlight/service_utils/wiki/tbldef))and run the tool gtbl. With this a set of lua classes get generated with SQL statements and other details.
 
 TAO uses the generated lua classes to provide an inteface to the calling program.
+
+## Salient features of TAO:
+
+* Each table will have a set of non-null key columns
+* Supports logical DELETE / UNDELETE operations, when soft\_del is specified in the table spec as true, an additional column del\_flg of type boolean will be added to the table schema
+* Supports write consistency by optimistic locing. When update\_fields in the table spec is specified as true, additional three columns are generated, update\_uid (id of the user who has done the most recent update), update\_time (time of last update) and version. The program desiring to update a record, must first select the record and then send the updated object back, the update method will increment the version and use the old version in the where clause. Thus any updates to the
+  record in between select and update will result in error (RECORD NOT FOUND) and can be considered as a timestamp error.
+* Supports additional audit columns creation\_uid (id of the user who inserted the record) and creation\_time (timestamp of insertion)
+
+
 
 
 
