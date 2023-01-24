@@ -20,7 +20,7 @@ local tao_factory = require('service_utils.orm.tao_factory');
 ```
 
 ### tao\_factory.open(context, db\_name, table\_name);
-> #### DESCRIPTION:  
+> #### DESCRIPTION:
 > Constructs the table access object for the specified table name in the specified db
 > 
 > #### PARAMETERS:
@@ -31,7 +31,7 @@ local tao_factory = require('service_utils.orm.tao_factory');
 > #### RETURN:
 > table\_access\_object: table, handle to perform operations on a single record of the specified table.   
 
-> #### ERROR: 
+> #### ERROR:
 > Throws exception if anything goes wrong
 
 
@@ -43,7 +43,7 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 ```
 
 ### table\_access\_object:select(context, ...);
-> #### DESCRIPTION:  
+> #### DESCRIPTION:
 > Performs SELECT operation on the table using the key passed in the variable arguments of the function
 >
 > #### PARAMETERS:
@@ -54,11 +54,11 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 > record\_obj: table, if record is found the object is returned, else, nil is returned
 > error\_msg: string, nil if record is selected and error message in case of any error
 >
-> #### ERROR: 
+> #### ERROR:
 > Throws exceptions if any
 
 ### table\_access\_object:selupd(context, ...);
-> #### DESCRIPTION:  
+> #### DESCRIPTION:
 > Performs SELUPD operation on the table using the key passed in the variable arguments of the function
 > The selected record will be locked for update at the end of this operation.
 >
@@ -70,59 +70,90 @@ local table_access_object = tao_factory.open(context, db_name, table_name);
 > record\_obj: table, if record is found the object is returned, else, nil is returned
 > error\_msg: string, nil if record is selected and error message in case of any error
 >
-> #### ERROR: 
+> #### ERROR:
 > Throws exceptions if any
 
-### table\_access\_object:insert(context, obj, col\_map);
->  #### DESCRIPTION:  
-> It adds single record into a table. It adds the given object and insert into a table of a given database by creating a query statement
+### table\_access\_object:insert(context, obj);
+> #### DESCRIPTION:
+> Inserts a record in the table
+> The columns in the table schema will be copied from the second argument based on the presence of the columns in the passed object. If a particular column is not present, that column will be NULL in the inserted record.
 >
 > #### PARAMETERS:
-> connection: table   
-> context(user\_context): table   
-> obj(object to be added): table
+> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
+> obj: table, the lua object which is being used in the calling program  
 >
 > #### RETURN:
-> true or false and error message
+> status: boolean, true if successful  
+> msg: string, will contain error message in case status is returned as false  
+> ret: integer, 0 => successful, -1 => duplicate record, -2 => any other error
 >
-> #### ERROR: 
+> #### ERROR:
 > Duplicate Record found for <Key column>.
 
-### table\_access\_object:modify;
->  #### DESCRIPTION:  
-> This function modifies a particular record by identifyng it through the input object's key\_column and then changing all the updated
-> columns in the table. After the successful modification of the record the version of the record is increamented by 1.
+### table\_access\_object:updat(context, obj, col\_map);;
+> #### DESCRIPTION:
+> Updates a record in the table using the data in the 2nd argument (obj), the third argument is used to map the table column names with the attribute name as present in the obj (2nd argument)
+>
 > #### PARAMETERS:
-> connection: table   
-> context: table   
-> obj(object to be modified): table
+> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
+> obj: table, the lua object which is being used in the calling program  
+> col\_map: table, containing the map between table column names to attribute name (field path) in the obj  
+>
 > #### RETURN:
-> true or false and error message
-> #### ERROR: 
-> Record not found for <key_column>.
+> status: boolean, true if successful  
+> msg: string, if status is false (unsuccessful update) the error message is returned here  
+> ret: integer, 0 => where clause did not match any record, >0 => number of records updated, -1 => error condition
+>
+> #### ERROR:
+> Any exceptions are thrown
 
-### table\_access\_object:delete;
->  #### DESCRIPTION:  
-> This function deletes the record physically or logically based on the soft\_del attribute passed by the user in the xml file of the table.
+### table\_access\_object:delete(context, obj);
+> #### DESCRIPTION:
+> Deletes the specified record from the database table
+>
 > #### PARAMETERS:
-> connection: table   
-> context: table   
-> obj(object to be deleted): table
+> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
+> obj: table, the lua object which is being used in the calling program  
+>
 > #### RETURN:
-> true or false and error message
-> #### ERROR: 
+> status: boolean, true if successful  
+> msg: string, if status is false (unsuccessful delete) the error message is returned here  
+> ret: integer, 0 => where clause did not match any record, >0 => number of records deleted, -1 => error condition
+>
+> #### ERROR:
 > Record not found for <key\_column>.
 
-### table\_access\_object:undelete;
->  #### DESCRIPTION:  
-> This function undeletes a record if the soft\_delete is true in the table.
+### table\_access\_object:logdel(context, obj);
+> #### DESCRIPTION:
+> Logically deletes (sets deleted flag to true) the specified record from the database table
+>
 > #### PARAMETERS:
-> connection: table   
-> context: table   
-> obj(object to be undeleted): table
+> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
+> obj: table, the lua object which is being used in the calling program  
+>
 > #### RETURN:
-> true or false and error message
-> #### ERROR: 
-> Record not found for <key\_column>.   
-> [\<Database\>.\<table\>] does not support soft delete(If the table does not have the option for soft delete)
+> status: boolean, true if successful  
+> msg: string, if status is false (unsuccessful logdel) the error message is returned here  
+> ret: integer, 0 => where clause did not match any record, >0 => number of records deleted, -1 => error condition
+>
+> #### ERROR:
+> Record not found for <key\_column>.
+
+### table\_access\_object:undelete(context, obj);
+> #### DESCRIPTION:
+> Logically undeletes (sets deleted flag to false) the specified record from the database table
+>
+> #### PARAMETERS:
+> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
+> obj: table, the lua object which is being used in the calling program  
+>
+> #### RETURN:
+> status: boolean, true if successful  
+> msg: string, if status is false (unsuccessful undelete) the error message is returned here  
+> ret: integer, 0 => where clause did not match any record, >0 => number of records deleted, -1 => error condition
+>
+> #### ERROR:
+> Record not found for <key\_column>.
+
+
 
