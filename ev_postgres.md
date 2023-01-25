@@ -279,6 +279,55 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 A cursor is opened using the function [ev\_postgres\_conn:get\_sequence\_nextval(seq\_name)](https://github.com/Tekenlight/service_utils/wiki/ev_postgres#ev_postgres_connopen_cursorcursor_id-sql_stmt-)
 
 
+### ev\_postgres\_cursor:fetch\_all()
+> #### DESCRIPTION:
+> Fetches all the records as reclared by the cursor in a single go
+>
+> #### PARAMETERS:
+> none
+>
+> #### RETURN:
+> cur\_res: table, [cursor result](https://github.com/Tekenlight/service_utils/wiki/ev_postgres#ev_postgres_cursor_res) that can be iterated over  
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+### ev\_postgres\_cursor:fetch\_next\_set(props)
+> #### DESCRIPTION:
+> Fetches a set of records from the cursor based on parameters given in the argument
+> * If props is passed as nil then all the records of the cursor are fetched from the current position in the cursor
+> * If props.num_\recs is is passed as nil or 0, then all the records of the cursor are fetched from the current position in the cursor, else as many records will be fetched
+> * If props.num_\recs is is passed as nil or 0, then all the records of the cursor are fetched from the current position in the cursor
+> * If props.offset is is passed as nil or 0, then fetch will be commenced from the first record, else fetch will commence from the mentioned offset.
+>
+> #### PARAMETERS:
+> props: table, {offset, num\_recs}  
+>
+> #### RETURN:
+> cur\_res: table, [cursor result](https://github.com/Tekenlight/service_utils/wiki/ev_postgres#ev_postgres_cursor_res) that can be iterated over  
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+### ev\_postgres\_cursor:fetch\_rec()
+> #### DESCRIPTION:
+> Fetches an incremental record from the cusror from the current position in the cursor
+>
+> #### PARAMETERS:
+> none
+>
+> #### RETURN:
+> cur\_rec: table, tuple of fields as retured based on the SQL query of the cursor.  
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+
+
 ## ev\_postgres\_cursor\_res
+The cursor result is obtained by calling the function [ev\_postgres\_cursor:fetch\_next\_set(props)]()
 
 
