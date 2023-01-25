@@ -6,11 +6,12 @@ Each element and attribute is briefly defined below :
 * **app_info** : app_info is the root element in the xml that holds all the rule_sets.
 * **rule_set** : rule_set as the name suggests is the set of rule elements. It has two attributes : 
   * package : A typical package is like 
-    
-    > \<product\>\<package\><validation_directory><target_filename>\
-    > for example : \
-    > (biop.registrar.val.user_validations)\
-    > So, the validation lua file will be created as biop/registrar/val/user_validations.lua
+```    
+   <product>.<package>.<validation_directory>.<target_filename>
+   for example : 
+   (biop.registrar.val.user_validations)
+   So, the validation lua file will be created as biop/registrar/val/user_validations.lua
+```
 
   * rule_set_name : It is the name given by the user to the whole rule_set, so when calling a rule_set user calls it by rule_set_name.
 * **rule** : A rule is the check that is applicable on a scalar value ones or can recursively check set of values in an array object.
@@ -23,10 +24,10 @@ Each element and attribute is briefly defined below :
   * package : same as the package above(in case of external method writtern in lua, user  can refer to the file).
   * argument_type : There are two values possible scalar and array. Based on this only ae_condition or condition works.
   * argument and addnl argument : These are the parameters to the method being called.
-* **assertion** : These are the elements to check a condition in the validation xml itself.
-    
-    > for example \
-    > \<assertion\>(obj.id == nil)\<\/assertion\>
+* **assertion** : These are the elements to check a condition in the validation xml itself. For example : 
+```
+   <assertion>(obj.id == nil)<assertion>
+```
 
 * **error_def** : This element is used to give error messages. There are two ways to return error messages using following elements :
   * error_message : In this element user can directly give the error message inside the element.
