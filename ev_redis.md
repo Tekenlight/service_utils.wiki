@@ -80,93 +80,100 @@ The client implementation provides two classes, viz. <b>ev\_redis\_connection an
 
 
 ### ev\_redis\_connection:set(key, value)
-	valid\_self(self);
-	valid\_key(key);
-	valid\_value(value);
+> #### DESCRIPTION:
+> Set key to hold the string value. If key already holds a value, it is overwritten, regardless of its type. Any previous time to live associated with the key is discarded on successful SET operation.
+>
+> #### PARAMETERS:
+> key: string
+> value: string/boolean/number   
+>
+> #### RETURN:
+> status: boolean, true if successful   
+> msg: string, error message when there is an error      
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
-	local query = 'SET '..key..' '..tostring(value);
-	local status, response, msg = self.\_conn:transceive(query);
-	if (not status) then
-		return status,  msg;
-	else
-		return status;
-	end
-end
 
 ### ev\_redis\_connection:zadd(key, score, value)
-	valid\_self(self);
-	valid\_key(key);
-	valid\_score(score);
-	valid\_value(value);
+> #### DESCRIPTION:
+> Adds the specified member with the specified score to the sorted set stored at key. If a specified member is already a member of the sorted set, the score is updated and the element reinserted at the right position to ensure the correct ordering.
+>
+> If key does not exist, a new sorted set with the specified members as sole members is created, like if the sorted set was empty. If the key exists but does not hold a sorted set, an error is returned.
+> 
+> The score values should be the number or string representation of a double precision floating point number. +inf and -inf values are valid values as well.
+>
+> #### PARAMETERS:
+> key: string
+> score: number/string   
+> value: string/number   
+>
+> #### RETURN:
+> status: boolean, true if successful   
+> msg: string, error message when there is an error      
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
-	--local query = 'ZADD '..key..' '..tostring(score)..' \"'..tostring(value)..'\"';
-	local query = 'ZADD '..key..' '..tostring(score)..' '..tostring(value);
-	local status, response, msg = self.\_conn:transceive(query);
-	if (not status) then
-		return status,  msg;
-	else
-		return status;
-	end
-end
 
 ### ev\_redis\_connection:zrem(key, value)
-	valid\_self(self);
-	valid\_key(key);
-	valid\_value(value);
+> #### DESCRIPTION:
+> Removes the specified members from the sorted set stored at key. Non existing members are ignored.
+>
+> An error is returned when key exists and does not hold a sorted set.
+>
+> #### PARAMETERS:
+> key: string
+> value: string/number   
+>
+> #### RETURN:
+> status: boolean, true if successful   
+> msg: string, error message when there is an error      
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
-	--local query = 'ZADD '..key..' '..tostring(score)..' \"'..tostring(value)..'\"';
-	local query = 'ZREM '..key..' '..tostring(value);
-	local status, response, msg = self.\_conn:transceive(query);
-	if (not status) then
-		return status,  msg;
-	else
-		return status;
-	end
-end
 
 ### ev\_redis\_connection:zremrangebyscore(key, score1, score1\_inclusive, score2, score2\_inclusive)
-	valid\_self(self);
-	valid\_key(key);
-	valid\_score(score1);
-	assert(score1\_inclusive ~= nil and type(score1\_inclusive) == 'boolean');
-	if (score ~= nil) then
-		valid\_score(score2);
-		assert(score2\_inclusive ~= nil and type(score2\_inclusive) == 'boolean');
-	end
+> #### DESCRIPTION:
+> Removes all elements in the sorted set stored at key with a score between min and max (inclusive).
+>
+> #### PARAMETERS:
+> key: string
+> score1: string/number, valid score value
+> score1\_inclusive: boolean, if true (<=)  
+> score2: string/number, valid score value
+> score2\_inclusive: boolean, if true (<=)  
+>
+> #### RETURN:
+> status: boolean, true if successful   
+> ret: integer, when status is true this return will bear the number of items removed   
+> msg: string, error message when there is an error      
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
-	if (score1\_inclusive) then score1\_inclusive = ''; else score1\_inclusive = '('; end
-	if (score2 ~= nil) then
-		if (score2\_inclusive) then score2\_inclusive = ''; else score2\_inclusive = '('; end
-	end
-
-	local query = 'ZREMRANGEBYSCORE '..key..' '..score1\_inclusive..tostring(score1);
-	if (score2 ~= nil) then
-		query = query..' '..score2\_inclusive..tostring(score2);
-	end
-	local status, response, msg = self.\_conn:transceive(query);
-	if (not status) then
-		return status, nil, msg;
-	else
-		return status, response;
-	end
-end
 
 ### ev\_redis\_connection:zrangebyscore(key, score1, score1\_inclusive, score2, score2\_inclusive)
-	valid\_self(self);
-	valid\_key(key);
-	valid\_score(score1);
-	valid\_score(score2);
-	assert(score1\_inclusive ~= nil and type(score1\_inclusive) == 'boolean');
-	assert(score2\_inclusive ~= nil and type(score2\_inclusive) == 'boolean');
+> #### DESCRIPTION:
+> Returns all the elements in the sorted set at key with a score between min and max (including elements with score equal to min or max). The elements are considered to be ordered from low to high scores.
+>
+> The elements having the same score are returned in lexicographical order (this follows from a property of the sorted set implementation in Redis and does not involve further computation).
+>
+>
+> #### PARAMETERS:
+> key: string
+> score1: string/number, valid score value
+> score1\_inclusive: boolean, if true (<=)  
+> score2: string/number, valid score value
+> score2\_inclusive: boolean, if true (<=)  
+>
+> #### RETURN:
+> status: boolean, true if successful   
+> response: table, array of elements matching the criterial   
+> msg: string, error message when there is an error      
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
-	if (score1\_inclusive) then score1\_inclusive = ''; else score1\_inclusive = '('; end
-	if (score2\_inclusive) then score2\_inclusive = ''; else score2\_inclusive = '('; end
 
-	local query = 'ZRANGEBYSCORE '..key..' '..score1\_inclusive..tostring(score1)..' '..score2\_inclusive..tostring(score2);
-	local status, response, msg = self.\_conn:transceive(query);
-	if (not status) then
-		return status, nil, msg;
-	else
-		return status, response;
-	end
-end
