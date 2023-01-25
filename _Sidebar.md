@@ -19,6 +19,7 @@
   * [CRUD](https://github.com/Tekenlight/service_utils/wiki/CRUD)
 * **_[db](https://github.com/Tekenlight/service_utils/wiki/db)_**
   * [client_parmas](https://github.com/Tekenlight/service_utils/wiki/client_params)
+  * [ev_database](https://github.com/Tekenlight/service_utils/wiki/ev_database)
   * [ev_postgres](https://github.com/Tekenlight/service_utils/wiki/ev_postgres)
   * [ev_redis](https://github.com/Tekenlight/service_utils/wiki/ev_redis) 
 * **_[REST](https://github.com/Tekenlight/service_utils/wiki/REST)_**
