@@ -5,6 +5,22 @@ The module uses the underlying [evpoco postgresql client](https://github.com/Tek
 ## Synopsis
 The calling program should have access to a running Posgresql database instance. The [connection parameters](https://github.com/Tekenlight/service_utils/wiki/client_params) to the database should be configured.
 
+Datatypes needed to interace with the system are either lua datatypes or those defined as part of [lua\_schema](https://github.com/Tekenlight/lua_schema/wiki)
+* int8\_t: userdata, CDATA
+* int16\_t: userdata, CDATA
+* int32\_t: userdata, CDATA
+* int64\_t: userdata, CDATA
+* float: userdata, CDATA
+* string
+* double
+* boolean
+* binary data: hex\_data\_s\_type: userdata, CDATA  
+* date: dt\_s\_type: userdata, CDATA
+* datetime: dt\_s\_type: userdata, CDATA
+* timestamp: dt\_s\_type: userdata, CDATA
+* duration: dur\_s\_type: userdata, CDATA
+* numeric: userdata, CDATA (big decimal implementation)
+
 ```
 local ev_postgres_db = require("service_utils.db.ev_postgres");
 ```
@@ -158,6 +174,19 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 
 
 ## ev\_postgres\_stmt
+### ev\_postgres\_stmt:execute(...)
+> #### DESCRIPTION:
+> Executes the prepared statement using the bind variables passed as arguments 
+>
+> #### PARAMETERS:
+> ...: vararg, bind variables of various types, which will be used to execute the SQL statement
+>
+> #### RETURN:
+> flg: boolean, true - successful, false - unsuccessful  
+> msg: string, error message in case of flg being false  
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
 ## ev\_postgres\_cursor
