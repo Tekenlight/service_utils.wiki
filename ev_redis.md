@@ -2,6 +2,8 @@ Implementation if Redis client prototcol for evlua.
 
 The module uses the underlying evpoco [redis client](https://github.com/Tekenlight/evpoco/wiki/Redis-client) to fulfill the functionality of the interface.
 
+The implementation supports only a limited set of verbs supported by REDIS, the ones included here are the ones used in service\_utils. As and when more verbs are to be used, they will be added as methods to the connection class.
+
 ## Synopsis
 The calling program should have access to a running Redis cache db instance. The [connection parameters](https://github.com/Tekenlight/service_utils/wiki/client_params) to the database should be configured.
 
@@ -30,46 +32,54 @@ The client implementation provides two classes, viz. <b>ev\_redis\_connection an
 
 ## ev\_redis\_connection
 
-### ev\_redis\_connection:get(self, key)
-	valid\_self(self);
-	valid\_key(key);
+### ev\_redis\_connection:get(key)
+> #### DESCRIPTION:
+> Gets the value of a scalar given the key
+>
+> #### PARAMETERS:
+> key: string
+>
+> #### RETURN:
+> status: boolean, true if found false otherwise  
+> value: string   
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
-	local query = 'GET '..key;
-	local status, response, msg = self.\_conn:transceive(query);
-	if (not status) then
-		return status, nil, msg;
-	else
-		return status, response;
-	end
-end
 
-### ev\_redis\_connection:del(self, key)
-	valid\_self(self);
-	valid\_key(key);
+### ev\_redis\_connection:del(key)
+> #### DESCRIPTION:
+> Deletes the key 
+>
+> #### PARAMETERS:
+> key: string
+>
+> #### RETURN:
+> status: boolean, true if found false otherwise  
+> count: integet, number if records deleted (nil in case of error)     
+> msg: string, error message when there is an error      
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
-	local query = 'DEL '..key;
-	local status, response, msg = self.\_conn:transceive(query);
-	if (not status) then
-		return status, nil, msg;
-	else
-		return status, response;
-	end
-end
 
-### ev\_redis\_connection:getdel(self, key)
-	valid\_self(self);
-	valid\_key(key);
+### ev\_redis\_connection:getdel(key)
+> #### DESCRIPTION:
+> Deletes the key and returns the value that was deleted
+>
+> #### PARAMETERS:
+> key: string
+>
+> #### RETURN:
+> status: boolean, true if found false otherwise  
+> value: string, value of the key when present, nil otherwise  
+> msg: string, error message when there is an error      
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
-	local query = 'GETDEL '..key;
-	local status, response, msg = self.\_conn:transceive(query);
-	if (not status) then
-		return status, nil, msg;
-	else
-		return status, response;
-	end
-end
 
-### ev\_redis\_connection:set(self, key, value)
+### ev\_redis\_connection:set(key, value)
 	valid\_self(self);
 	valid\_key(key);
 	valid\_value(value);
@@ -83,7 +93,7 @@ end
 	end
 end
 
-### ev\_redis\_connection:zadd(self, key, score, value)
+### ev\_redis\_connection:zadd(key, score, value)
 	valid\_self(self);
 	valid\_key(key);
 	valid\_score(score);
@@ -99,7 +109,7 @@ end
 	end
 end
 
-### ev\_redis\_connection:zrem(self, key, value)
+### ev\_redis\_connection:zrem(key, value)
 	valid\_self(self);
 	valid\_key(key);
 	valid\_value(value);
@@ -114,7 +124,7 @@ end
 	end
 end
 
-### ev\_redis\_connection:zremrangebyscore(self, key, score1, score1\_inclusive, score2, score2\_inclusive)
+### ev\_redis\_connection:zremrangebyscore(key, score1, score1\_inclusive, score2, score2\_inclusive)
 	valid\_self(self);
 	valid\_key(key);
 	valid\_score(score1);
@@ -141,7 +151,7 @@ end
 	end
 end
 
-### ev\_redis\_connection:zrangebyscore(self, key, score1, score1\_inclusive, score2, score2\_inclusive)
+### ev\_redis\_connection:zrangebyscore(key, score1, score1\_inclusive, score2, score2\_inclusive)
 	valid\_self(self);
 	valid\_key(key);
 	valid\_score(score1);
