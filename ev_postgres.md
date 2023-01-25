@@ -173,6 +173,21 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
+### ev\_postgres\_conn:open\_cursor(cursor\_id, sql\_stmt, ...)
+> #### DESCRIPTION:
+> Prepares the input SQL statement for execution and opens a cursor with the SQL statement and identified by the passed cursor\_id
+>
+> #### PARAMETERS:
+> cusor\_id: string  
+> sql\_statement: string  
+>
+> #### RETURN:
+> cur: table, [cusror handle](https://github.com/Tekenlight/service_utils/wiki/ev_postgres#ev_postgres_cursor)
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
 ## ev\_postgres\_stmt
 ### ev\_postgres\_stmt:execute(...)
 > #### DESCRIPTION:
@@ -261,6 +276,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 
 
 ## ev\_postgres\_cursor
+A cursor is opened using the function [ev\_postgres\_conn:get\_sequence\_nextval(seq\_name)]()
 
 
 ## ev\_postgres\_cursor\_res
