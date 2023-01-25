@@ -11,9 +11,9 @@ Datatypes needed to interace with the system are either lua datatypes or those d
 * int32\_t: userdata, CDATA
 * int64\_t: userdata, CDATA
 * float: userdata, CDATA
-* string
-* double
-* boolean
+* string: lua string
+* double: lua number
+* boolean: lua boolean
 * binary data: hex\_data\_s\_type: userdata, CDATA  
 * date: dt\_s\_type: userdata, CDATA
 * datetime: dt\_s\_type: userdata, CDATA
@@ -184,6 +184,77 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > #### RETURN:
 > flg: boolean, true - successful, false - unsuccessful  
 > msg: string, error message in case of flg being false  
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+### ev\_postgres\_stmt:affected()
+> #### DESCRIPTION:
+> Returns the number of rows affected by the SQL statement that has got executed, this is applicable in case of INSERT, UPDATE and DELETE operations
+>
+> #### PARAMETERS:
+> none
+>
+> #### RETURN:
+> num: number
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+### ev\_postgres\_stmt:fetch\_result()
+> #### DESCRIPTION:
+> Fetches the next incremental record from the result set, if the record exists
+>
+> #### PARAMETERS:
+> none
+>
+> #### RETURN:
+> rec: table, tuple (array) of result fields
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+### ev\_postgres\_stmt:columns()
+> #### DESCRIPTION:
+> Fetches the column names returned by the ev\_postgres\_stmt.fetch\_result operation
+>
+> #### PARAMETERS:
+> none
+>
+> #### RETURN:
+> columns: table, array of column names
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+### ev\_postgres\_stmt:map(res\_tuple, col\_map)
+> #### DESCRIPTION:
+> Maps the data returned by ev\_postgre\_stmt.fetch\_result to the fields mentioned in col\_map according to position
+>
+> #### PARAMETERS:
+> res\_tuple: table, tuple returned from ev\_postgre\_stmt.fetch\_result
+> col\_map: table, tuple of field names
+>
+> #### RETURN:
+> record: table, result object, indexed by field names  
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+### ev\_postgres\_stmt:close()
+> #### DESCRIPTION:
+> Closes the Postgresql statement and initiates garbage collection
+>
+> #### PARAMETERS:
+> none
+>
+> #### RETURN:
+> none
 >
 > #### ERROR:
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
