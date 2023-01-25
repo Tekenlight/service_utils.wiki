@@ -1,10 +1,47 @@
 ### Schemarules Library functions
 validate_map.run is the function which validate the xml.
 
+Below is given sample validation xml file :- 
+> val/order_val.xml
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<ns:app_info xmlns:ns="http://evpoco.tekenlight.org/message_rules">
+    <rule_set package="biop.subscriber.val.order_validations" rule_set_name="validate_order_header_elements">
+        <rule type = "independent" ref_element = "seller_org_id">
+            <validation package="biop.subscriber.common_validations"
+                method="valid_partners" argument_type="scalar" argument="obj.order_header.buyer_org_id" 
+                addnl_argument="obj.order_header.seller_org_id"/>
+        </rule>
+    </rule_set>
+    <rule_set package="biop.subscriber.val.order_validations" rule_set_name="validate_order_header_elements_for_others">
+        <rule type="independent" ref_element="order_id">
+            <assertion>(obj.order_header.order_id ~= nil)</assertion>
+            <error_def>
+                <error_code>ELEMENT_MANDATORY</error_code>
+            </error_def>
+        </rule>
+    </rule_set>
+    <mappings/>
+</ns:app_info>
+
+```
+The user can call any set of rules by it's rule_set_name in any service.
+
+```
+local validations = require("biop.subscriber.val.order_validations");
+
+local validate = function(self, context, order)
+    return validations.validate_order_header_elements(context, order)
+end
+
+```
+To read more about context [click here](https://github.com/Tekenlight/service_utils/wiki/user-Context)
+
 Each element and attribute is briefly defined below : 
 
 * **app_info** : app_info is the root element in the xml that holds all the rule_sets.
 * **rule_set** : rule_set as the name suggests is the set of rule elements. It has two attributes : 
+  * rule_set_name : It is the name given by the user to the whole rule_set, so when calling a rule_set user calls it by rule_set_name.
   * package : A typical package is like 
 ```    
    <product>.<package>.<validation_directory>.<target_filename>
@@ -12,8 +49,6 @@ Each element and attribute is briefly defined below :
    (biop.registrar.val.user_validations)
    So, the validation lua file will be created as biop/registrar/val/user_validations.lua
 ```
-
-  * rule_set_name : It is the name given by the user to the whole rule_set, so when calling a rule_set user calls it by rule_set_name.
 * **rule** : A rule is the check that is applicable on a scalar value ones or can recursively check set of values in an array object.
   * type : There are two values possible dependent/independent, depending upon the fact if the rule is dependent on other rules or not.
   * ref_element : referred element for the rule
