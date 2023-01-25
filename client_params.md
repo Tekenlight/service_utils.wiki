@@ -53,7 +53,7 @@ return master_db_params;
 >
 > #### PARAMETERS:
 > p: table, As illustrated in the sample above, attributes of each element in the array are  
->    <b>{ client\_type(service name), handler(class path for the service client that handles the protocol),</b>
+>    <b>{ client\_type(service name), handler(class path for the service client that handles the protocol),</b>   
 >      <b>params [service\_url, port, module (in case of databases, schema), user\_principal, password, user\_name]</b>     
 >    <b>}</b>
 
