@@ -6,14 +6,14 @@ Below is given sample validation xml file :-
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <ns:app_info xmlns:ns="http://evpoco.tekenlight.org/message_rules">
-    <rule_set package="biop.subscriber.val.order_validations" rule_set_name="validate_order_header_elements">
+    <rule_set package="biop.subscriber.val.order_validations" rule_set_name="rule_set_1">
         <rule type = "independent" ref_element = "seller_org_id">
             <validation package="biop.subscriber.common_validations"
                 method="valid_partners" argument_type="scalar" argument="obj.order_header.buyer_org_id" 
                 addnl_argument="obj.order_header.seller_org_id"/>
         </rule>
     </rule_set>
-    <rule_set package="biop.subscriber.val.order_validations" rule_set_name="validate_order_header_elements_for_others">
+    <rule_set package="biop.subscriber.val.order_validations" rule_set_name="rule_set_2">
         <rule type="independent" ref_element="order_id">
             <assertion>(obj.order_header.order_id ~= nil)</assertion>
             <error_def>
@@ -31,11 +31,16 @@ The user can call any set of rules by it's rule_set_name in any service.
 local validations = require("biop.subscriber.val.order_validations");
 
 local validate = function(self, context, order)
-    return validations.validate_order_header_elements(context, order)
+    return validations.rule_set_1(context, order)
 end
 
 ```
 To read more about context [click here](https://github.com/Tekenlight/service_utils/wiki/user-Context)
+
+* There can be three ways to write rules in a validation xml file inside any rule set : 
+  * Importing a method from a lua file which has accepts query parameters and return true or false for validation.(for e.g. the rule in rule_set_1)
+  * Writing validation in the xml file itself with the help of assertion tag and error_code tag.(for e.g. the rule in rule_set_2)
+  * Importing method from same or another package.
 
 Each element and attribute is briefly defined below : 
 
