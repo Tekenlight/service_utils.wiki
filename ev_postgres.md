@@ -276,7 +276,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 
 
 ## ev\_postgres\_cursor
-A cursor is opened using the function [ev\_postgres\_conn:get\_sequence\_nextval(seq\_name)]()
+A cursor is opened using the function [ev\_postgres\_conn:get\_sequence\_nextval(seq\_name)](https://github.com/Tekenlight/service_utils/wiki/ev_postgres#ev_postgres_connopen_cursorcursor_id-sql_stmt-)
 
 
 ## ev\_postgres\_cursor\_res
