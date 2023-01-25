@@ -328,6 +328,6 @@ A cursor is opened using the function [ev\_postgres\_conn:get\_sequence\_nextval
 
 
 ## ev\_postgres\_cursor\_res
-The cursor result is obtained by calling the function [ev\_postgres\_cursor:fetch\_next\_set(props)]()
+The cursor result is obtained by calling the function [ev\_postgres\_cursor:fetch\_next\_set(props)](https://github.com/Tekenlight/service_utils/wiki/ev_postgres#ev_postgres_cursorfetch_next_setprops)
 
 
