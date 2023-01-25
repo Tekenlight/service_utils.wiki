@@ -43,7 +43,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 
 
 ## ev\_postgres\_conn
-### ev\_postgres\_conn:begin()
+### ev\_postgres\_conn:begin();
 > #### DESCRIPTION:
 > Starts a database transaction using the underlying connection (session)
 >
@@ -58,7 +58,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_conn:commit()
+### ev\_postgres\_conn:commit();
 > #### DESCRIPTION:
 > Commits the insert(s), update(s) and delete(s) done in the transaction
 >
@@ -73,7 +73,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_conn:rollback()
+### ev\_postgres\_conn:rollback();
 > #### DESCRIPTION:
 > Rolls back the insert(s), update(s) and delete(s) done in the transaction
 >
@@ -88,7 +88,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_conn:reset\_connection\_error()
+### ev\_postgres\_conn:reset\_connection\_error();
 > #### DESCRIPTION:
 > Resets the [connection handle](https://github.com/Tekenlight/service_utils/wiki/ev_postgres#ev_postgres_conn) so that it can be reused for other operations
 >
@@ -102,7 +102,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_conn:prepare(sql\_stmt)
+### ev\_postgres\_conn:prepare(sql\_stmt);
 > #### DESCRIPTION:
 > Prepares the input SQL statement for execution in the database reuses the cached statement if already present and the prepared statment is cached for further usage  
 >
@@ -116,7 +116,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_conn:close\_open\_cursors()
+### ev\_postgres\_conn:close\_open\_cursors();
 > #### DESCRIPTION:
 > Closes any open cursors in the database transaction session
 >
@@ -131,7 +131,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_conn:get\_systimestamp()
+### ev\_postgres\_conn:get\_systimestamp();
 > #### DESCRIPTION:
 > Gets the current system time, it is expected that the clock on host on which application service is running is synchronized with that of the host on which database is running
 >
@@ -145,7 +145,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_conn:get\_sysdate()
+### ev\_postgres\_conn:get\_sysdate();
 > #### DESCRIPTION:
 > Gets the current system date, it is expected that the clock on host on which application service is running is synchronized with that of the host on which database is running
 >
@@ -159,7 +159,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_conn:get\_sequence\_nextval(seq\_name)
+### ev\_postgres\_conn:get\_sequence\_nextval(seq\_name);
 > #### DESCRIPTION:
 > Gets the next value of the given sequence definied in the database
 >
@@ -173,7 +173,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_conn:open\_cursor(cursor\_id, sql\_stmt, ...)
+### ev\_postgres\_conn:open\_cursor(cursor\_id, sql\_stmt, ...);
 > #### DESCRIPTION:
 > Prepares the input SQL statement for execution and opens a cursor with the SQL statement and identified by the passed cursor\_id
 >
@@ -189,7 +189,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 
 
 ## ev\_postgres\_stmt
-### ev\_postgres\_stmt:execute(...)
+### ev\_postgres\_stmt:execute(...);
 > #### DESCRIPTION:
 > Executes the prepared statement using the bind variables passed as arguments 
 >
@@ -204,7 +204,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_stmt:affected()
+### ev\_postgres\_stmt:affected();
 > #### DESCRIPTION:
 > Returns the number of rows affected by the SQL statement that has got executed, this is applicable in case of INSERT, UPDATE and DELETE operations
 >
@@ -218,7 +218,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_stmt:fetch\_result()
+### ev\_postgres\_stmt:fetch\_result();
 > #### DESCRIPTION:
 > Fetches the next incremental record from the result set, if the record exists
 >
@@ -232,7 +232,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_stmt:columns()
+### ev\_postgres\_stmt:columns();
 > #### DESCRIPTION:
 > Fetches the column names returned by the ev\_postgres\_stmt.fetch\_result operation
 >
@@ -246,7 +246,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_stmt:map(res\_tuple, col\_map)
+### ev\_postgres\_stmt:map(res\_tuple, col\_map);
 > #### DESCRIPTION:
 > Maps the data returned by ev\_postgre\_stmt.fetch\_result to the fields mentioned in col\_map according to position
 >
@@ -261,7 +261,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_stmt:close()
+### ev\_postgres\_stmt:close();
 > #### DESCRIPTION:
 > Closes the Postgresql statement and initiates garbage collection
 >
@@ -279,7 +279,7 @@ The client implementation provides five classes, viz. <b>ev\_postgres\_conn, ev\
 A cursor is opened using the function [ev\_postgres\_conn:get\_sequence\_nextval(seq\_name)](https://github.com/Tekenlight/service_utils/wiki/ev_postgres#ev_postgres_connopen_cursorcursor_id-sql_stmt-)
 
 
-### ev\_postgres\_cursor:fetch\_all()
+### ev\_postgres\_cursor:fetch\_all();
 > #### DESCRIPTION:
 > Fetches all the records as reclared by the cursor in a single go
 >
@@ -293,7 +293,7 @@ A cursor is opened using the function [ev\_postgres\_conn:get\_sequence\_nextval
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_cursor:fetch\_next\_set(props)
+### ev\_postgres\_cursor:fetch\_next\_set(props);
 > #### DESCRIPTION:
 > Fetches a set of records from the cursor based on parameters given in the argument
 > * If props is passed as nil then all the records of the cursor are fetched from the current position in the cursor
@@ -311,7 +311,7 @@ A cursor is opened using the function [ev\_postgres\_conn:get\_sequence\_nextval
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
-### ev\_postgres\_cursor:fetch\_rec()
+### ev\_postgres\_cursor:fetch\_rec();
 > #### DESCRIPTION:
 > Fetches an incremental record from the cusror from the current position in the cursor
 >
@@ -325,9 +325,68 @@ A cursor is opened using the function [ev\_postgres\_conn:get\_sequence\_nextval
 > Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
+### ev\_postgres\_cursor:close();
+> #### DESCRIPTION:
+> Closes the open cursor
+>
+> #### PARAMETERS:
+> none
+>
+> #### RETURN:
+> none
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
 
 
 ## ev\_postgres\_cursor\_res
 The cursor result is obtained by calling the function [ev\_postgres\_cursor:fetch\_next\_set(props)](https://github.com/Tekenlight/service_utils/wiki/ev_postgres#ev_postgres_cursorfetch_next_setprops)
+
+
+### ev\_postgres\_cursor\_res:fetch\_rec();
+> #### DESCRIPTION:
+> Fetches an incremental record from the cusror from the current position in the cursor
+>
+> #### PARAMETERS:
+> none
+>
+> #### RETURN:
+> cur\_rec: table, tuple of fields as retured based on the SQL query of the cursor.  
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+### ev\_postgres\_cursor\_res:map();
+> #### DESCRIPTION:
+> Maps the data returned by ev\_postgres\_cursor\_res:fetch\_rec to the fields mentioned in col\_map according to position
+>
+> #### PARAMETERS:
+> res\_tuple: table, tuple returned from ev\_postgre\_stmt.fetch\_result
+> col\_map: table, tuple of field names
+>
+> #### RETURN:
+> record: table, result object, indexed by field names  
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+### ev\_postgres\_cursor\_res:close();
+> #### DESCRIPTION:
+> Closes the open cursor
+>
+> #### PARAMETERS:
+> none
+>
+> #### RETURN:
+> none
+>
+> #### ERROR:
+> Throws exceptions if any, which can be caught by pcall/xpcall mechanism
+
+
+
+
 
 
