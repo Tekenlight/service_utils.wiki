@@ -56,7 +56,7 @@ return master_db_params;
 >    <b>{ client\_type(service name), handler(class path for the service client that handles the protocol),</b>   
 >      <b>params [service\_url, port, module (in case of databases, schema), user\_principal, password, user\_name]</b>     
 >    <b>}</b>
-
+>
 > #### RETURN:
 > params: table, parameter data  
 
