@@ -6,6 +6,7 @@ Acts as a single point of entry for all REST API requests
 * Request and response bodies (JSON) must be specified in XSD, further [gxsd](https://github.com/Tekenlight/lua_schema/wiki) must be run on the XSD files and the generated files must be deployed in LUA\_PATH (environmental variable that specifies lua deployment path)
 * Each query param if present, must be defined as a schema element in the XSD
 * URL of the request specifies the path of the request lua handler and the method in the request handler (last part of the URL is the method and path till the last part is the request handler classes). This is used to instantiate the request handler (using require function of lua) as well as to instantiate the interface stub generated using IDL
+* In case of web sockets the handler is specified in the URL 
 
 ## Relevant properties
 * service\_utils.REST.controller.appBasePath: string: incremental path to be prepended to the path in the URL in the request
@@ -13,6 +14,11 @@ Acts as a single point of entry for all REST API requests
 * service\_utils.REST.controller.noAuthUrls: string, (JSON) { urls: [strings] }. Specifies the set of URLS for which authentication will not be performed. e.g. { urls : [ "url1", "url2" ] }
 
 ## Processing
+1. Establish if the request is for HTTP Request or WEBSOCKET message based on weather the accepted socked handle is not upgrade to WEBSOCKET yet or not
+2. If the HTTP request is for socket upgrade (Based on value of the header field "Connection" being "Upgrade") handle WEBSOCKET upgrade request.
+3. Process the request, either HTTP or WEBSOCKET message
+
+### HTTP Request procesing
 The processing steps followed in handling of a HTTP request is illustrated here
 1. Deduce interface stub, request handler class and method in the handler class to be invoked
 2. Parse the query params and make sure they are as per schema definition.
@@ -27,6 +33,10 @@ The processing steps followed in handling of a HTTP request is illustrated here
 11. Serialize the return object to a JSON string using the definition provided in the [IDL](https://github.com/Tekenlight/service_utils/wiki/idldef) file
 12. Prepare the response (statuss being 200 series, or 500 series)
 13. Send response
+
+### WEBSOCKET message procesing
+Processing of a WEBSOCKET message is handled bt [service\_utils.WS.web\_socket.handle\_msg](https://github.com/Tekenlight/service_utils/wiki/web_socket#wshandle_msgrequest-response)
+
 
 ## Sturcture of the response error object in case of errors
 ```
