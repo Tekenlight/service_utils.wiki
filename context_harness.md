@@ -1,50 +1,38 @@
-Class to create a new operating context object, which is an input to all methods implementing REST API.
-
-## Initialization : 
-```
-local harness = require('service_utils.unitt.harness');
+## Synopsis
+Utility class to create a new operating context object.
+This class useful in [service\_utils.REST.controller](https://github.com/Tekenlight/service_utils/wiki/controller) and standalone evlua programs where an operating context needs to be established.
 
 ```
-## Methods :
+local context_harness = require('service_utils.REST.context_harness');
+```
 
-* ### context_harness.prepare_uc :
+## Methods:
 
-  > ###### DESCRIPTION :
-  >
-  > As the name suggest this function pepares the user context(an object containing data like user_id, token, module path, creation data, updation data etc.) which afterwards can be used in any repository, wherever the user is working.
-  >
-  > ###### PARAMETERS :
-  >
-  > databases table(containing database name) : table \
-  > module path : string \
-  > jwt_token : string 
-  >
-  > ###### RETURN :
-  >
-  > user context or error message
-  >
-  > ###### ERROR :
-  >
-  > database should not be nil. \
-  > module path should not be nil and should be a string. \
-  > jwt_token should not be nil and should be a string.
+### context\_harness.prepare\_uc(databases, module\_path, jwt\_token);
+> ###### DESCRIPTION:
+> Prepares a [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context) object using the inputs provided
+> This method is useful in standalone evlua programs  
+>
+> ###### PARAMETERS:
+> databases: table, array of database names to which connection has to be established  
+> module\_path: string, module path of the calling program   
+> jwt\_token: string 
+>
+> ###### RETURN:
+> [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context): table
 
-* ### context_harness.prepare_uc_REST :
 
-  > ###### DESCRIPTION :
-  >
-  > This function prepare user_context for a REST API, it takes the url and prepares the user context for the request(which is passed in the function as a parameter). 
-  >
-  > ###### PARAMETERS :
-  >
-  > request : table \
-  > url parts : table
-  >
-  > ###### RETURN :
-  >
-  > user context or error message
-  >
-  > ###### ERROR :
-  >
-  > header X-Auth:JWT token not present.(JWT token not present in the request) \
-  > Only access tokens are allowed(token is not in the correct format)
+### context\_harness.prepare\_uc\_REST(request, url\_parts);
+> ###### DESCRIPTION:
+> Partially prepares a [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context) object using the inputs provided, the reamining part if user context is prepared within service\_utils.REST.controller  
+> This method is used in [service\_utils.REST.controller](https://github.com/Tekenlight/service_utils/wiki/controller)
+>
+> ###### PARAMETERS:
+> request: userdata, [httprequest](https://github.com/Tekenlight/evpoco/wiki/Request-handling)    
+> url\_parts: table
+>
+> ###### RETURN:
+> user\_context: table   
+
+
+
