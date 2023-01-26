@@ -40,7 +40,9 @@ The processing steps followed in handling of a HTTP request is illustrated here
 Processing of a WEBSOCKET message is handled bt [service\_utils.WS.web\_socket.handle\_msg](https://github.com/Tekenlight/service_utils/wiki/web_socket#wshandle_msgrequest-response)
 
 
-## Sturcture of the response error object in case of errors
+## Error handling
+The implementation classes can use the lua\_schema.error\_handler class to log errors as part of validation or as part of processing
+### Sturcture of the response error object in case of errors
 ```
 {
 	success: boolean;
@@ -53,8 +55,96 @@ Processing of a WEBSOCKET message is handled bt [service\_utils.WS.web\_socket.h
 }
 ```
 
+### error\_handler
+class in lua\_schema
+```
+local error_handler = require("lua_schema.error_handler");
+```
+#### error\_handler.init();
+> ##### DESCRIPTION:
+> Initializes the global variables necessary for error handling
+>
+> ##### PARAMETERS:
+> none
+>
+> ##### RETURN:
+> none
+>
+> ##### Potential errors:
 
-## rest\_controller.handle\_request(request, response);
+#### error\_handler.raise\_validation\_error(errno, message);
+> ##### DESCRIPTION:
+> Logs a validation error (request validation)
+>
+> ##### PARAMETERS:
+> errno: integer  
+> message: string  
+>
+> ##### RETURN:
+> none
+>
+> ##### Potential errors:
+
+
+#### error\_handler.raise\_error(errno, message);
+> ##### DESCRIPTION:
+> Logs a processing error
+>
+> ##### PARAMETERS:
+> errno: integer  
+> message: string  
+>
+> ##### RETURN:
+> none
+>
+> ##### Potential errors:
+
+
+#### error\_handler.raise\_fatal\_error(errno, message);
+> ##### DESCRIPTION:
+> Logs a processing error and throws exception
+>
+> ##### PARAMETERS:
+> errno: integer  
+> message: string  
+>
+> ##### RETURN:
+> none
+>
+> ##### Potential errors:
+
+#### error\_handler.reset();
+> ##### DESCRIPTION:
+> Resets the global error object as if there are no erros logged so far
+>
+> ##### PARAMETERS:
+> errno: integer  
+> message: string  
+>
+> ##### RETURN:
+> none
+>
+> ##### Potential errors:
+
+
+#### error\_handler.reset\_init();
+> ##### DESCRIPTION:
+> Resets the global error object as if there are no erros logged so far and performs an init so that it is possible to continue logging fresh errors
+>
+> ##### PARAMETERS:
+> errno: integer  
+> message: string  
+>
+> ##### RETURN:
+> none
+>
+> ##### Potential errors:
+
+
+
+
+## controller class
+### rest\_controller.handle\_request(request, response);
 > #### DESCRIPTION:
 > Single poing of entry for request handling in service\_utils framework.
 > Invokes appropriate REST endpoint implementation class developed in lua  
@@ -73,3 +163,8 @@ Processing of a WEBSOCKET message is handled bt [service\_utils.WS.web\_socket.h
 > Invalid error code returned <ret_status>.(When ret\_status is not a number or 200 < ret < 500).   
 > Protocal not supported.
 > Protocol not supported in socket implementation.
+
+
+
+
+
