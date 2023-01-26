@@ -53,7 +53,7 @@ The processing steps followed in handling of a HTTP request is illustrated here
 > #### RETURN:
 > none
 >
-> #### ERROR:
+> #### Potential errors:
 > Badly formed URL(if uri is nil).   
 > Unable to deduce Controller class name and/or method(if class\_name or func is nil which is extracted from url parts).   
 > Unable to derserialize JSON, schema not specified.   
