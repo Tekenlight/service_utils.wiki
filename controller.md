@@ -68,13 +68,13 @@ The implementation classes can use the lua\_schema.error\_handler class to log e
 ### Sturcture of the response error object in case of errors
 ```
 {
-	success: boolean;
-	error_no: number;
-	error_message: string;
-	traceback: string; /* Stack trace */
-	source_file: string;
-	line_no: integer;
-	field_path: string; /* document path of the field in the request object */
+    success: boolean;
+    error_no: number;
+    error_message: string;
+    traceback: string; /* Stack trace */
+    source_file: string;
+    line_no: integer;
+    field_path: string; /* document path of the field in the request object */
 }
 ```
 
