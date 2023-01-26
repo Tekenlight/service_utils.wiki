@@ -40,6 +40,29 @@ The processing steps followed in handling of a HTTP request is illustrated here
 Processing of a WEBSOCKET message is handled bt [service\_utils.WS.web\_socket.handle\_msg](https://github.com/Tekenlight/service_utils/wiki/web_socket#wshandle_msgrequest-response)
 
 
+## controller class
+### rest\_controller.handle\_request(request, response);
+> #### DESCRIPTION:
+> Single poing of entry for request handling in service\_utils framework.
+> Invokes appropriate REST endpoint implementation class developed in lua  
+>
+> #### PARAMETERS:
+>  request, response
+>
+> #### RETURN:
+> none
+>
+> #### Potential errors:
+> Badly formed URL(if uri is nil).   
+> Unable to deduce Controller class name and/or method(if class\_name or func is nil which is extracted from url parts).   
+> Unable to derserialize JSON, schema not specified.   
+> Null message received, while expecting one(If request object doesn't have record, while the request is expecting one).   
+> Invalid error code returned <ret_status>.(When ret\_status is not a number or 200 < ret < 500).   
+> Protocal not supported.
+> Protocol not supported in socket implementation.
+
+
+
 ## Error handling
 The implementation classes can use the lua\_schema.error\_handler class to log errors as part of validation or as part of processing
 ### Sturcture of the response error object in case of errors
@@ -140,29 +163,6 @@ local error_handler = require("lua_schema.error_handler");
 >
 > ##### Potential errors:
 
-
-
-
-## controller class
-### rest\_controller.handle\_request(request, response);
-> #### DESCRIPTION:
-> Single poing of entry for request handling in service\_utils framework.
-> Invokes appropriate REST endpoint implementation class developed in lua  
->
-> #### PARAMETERS:
->  request, response
->
-> #### RETURN:
-> none
->
-> #### Potential errors:
-> Badly formed URL(if uri is nil).   
-> Unable to deduce Controller class name and/or method(if class\_name or func is nil which is extracted from url parts).   
-> Unable to derserialize JSON, schema not specified.   
-> Null message received, while expecting one(If request object doesn't have record, while the request is expecting one).   
-> Invalid error code returned <ret_status>.(When ret\_status is not a number or 200 < ret < 500).   
-> Protocal not supported.
-> Protocol not supported in socket implementation.
 
 
 
