@@ -27,7 +27,7 @@ The processing steps followed in handling of a HTTP request is illustrated here
 5. Parse the request body as per the schema definition provided in the [IDL](https://github.com/Tekenlight/service_utils/wiki/idldef) file
 6. Make connections to the datase schema specified in IDL and add them to [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context) object
 7. BEGIN database transaction if necessary
-8. Invoke the request handler method by passing appropriate inputs, \<request\_handler\>:method(context, query\_params[, input\_object)
+8. Invoke the request handler method by passing appropriate inputs, <b>\<request\_handler\>:method(context, query\_params[, input\_object)</b>
 9. Manage errors
 10. END (COMMIT or ROLLBACK) database transaction if necessary
 11. Serialize the return object to a JSON string using the definition provided in the [IDL](https://github.com/Tekenlight/service_utils/wiki/idldef) file
