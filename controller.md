@@ -13,6 +13,33 @@ Acts as a single point of entry for all REST API requests
 * service\_utils.REST.controller.noAuthUrls: string, (JSON) { urls: [strings] }. Specifies the set of URLS for which authentication will not be performed. e.g. { urls : [ "url1", "url2" ] }
 
 ## Processing
+The processing steps followed in handling of a HTTP request is illustrated here
+1. Deduce interface stub, request handler class and method in the handler class to be invoked
+2. Parse the query params and make sure they are as per schema definition.
+3. Parse the headers and validate the necessary headers (X-Auth)
+4. Prepare [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context) object
+5. Parse the request body as per the schema definition provided in the [IDL](https://github.com/Tekenlight/service_utils/wiki/idldef) file
+6. Make connections to the datase schema specified in IDL and add them to [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context) object
+7. BEGIN database transaction if necessary
+8. Invoke the request handler method by passing appropriate inputs, \<request\_handler\>:method(context, query\_params[, input\_object)
+9. Manage errors
+10. END (COMMIT or ROLLBACK) database transaction if necessary
+11. Serialize the return object to a JSON string using the definition provided in the [IDL](https://github.com/Tekenlight/service_utils/wiki/idldef) file
+12. Prepare the response (statuss being 200 series, or 500 series)
+13. Send response
+
+## Sturcture of the response error object in case of errors
+```
+{
+	success: boolean;
+	error_no: number;
+	error_message: string;
+	traceback: string; /* Stack trace */
+	source_file: string;
+	line_no: integer;
+	field_path: string; /* document path of the field in the request object */
+}
+```
 
 
 ## rest\_controller.handle\_request(request, response);
