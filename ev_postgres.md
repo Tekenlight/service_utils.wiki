@@ -296,7 +296,7 @@ A cursor is opened using the function [ev\_postgres\_conn:get\_sequence\_nextval
 ### ev\_postgres\_cursor:fetch\_next\_set(props);
 > #### DESCRIPTION:
 > Fetches a set of records from the cursor based on parameters given in the argument
-> * If props is passed as nil then all the records of the cursor are fetched from the current position in the cursor
+> * If props is passed as nil then all the records of the cursor are fetched from the starting position in the cursor
 > * If props.num_\recs is is passed as nil or 0, then all the records of the cursor are fetched from the current position in the cursor, else as many records will be fetched
 > * If props.offset is is passed as nil or 0, then fetch will be commenced from the first record, else fetch will commence from the mentioned offset.
 >
