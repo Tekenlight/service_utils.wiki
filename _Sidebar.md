@@ -31,3 +31,5 @@
 * **_[Package](https://github.com/Tekenlight/service_utils/wiki/Package)_**
   * [build and deploy](https://github.com/Tekenlight/service_utils/wiki/build-and-deploy)
   * [grockspec](https://github.com/Tekenlight/service_utils/wiki/grockspec)
+* **_[Crypto](https://github.com/Tekenlight/service_utils/wiki/Crypto)_**
+  * [crypto\_utils](https://github.com/Tekenlight/service_utils/wiki/crypto_utils)
