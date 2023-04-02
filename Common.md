@@ -6,3 +6,4 @@ Common is a set containing following list of utilities. These utilities are wide
 * [Random number utils](https://github.com/Tekenlight/service_utils/wiki/utils)
 * [msg\_literal](https://github.com/Tekenlight/service_utils/wiki/msg_literals)
 * [utils](https://github.com/Tekenlight/service_utils/wiki/utils)
+* [Primitive Serde](https://github.com/Tekenlight/service_utils/wiki/primitive_serde)
