@@ -7,3 +7,4 @@ Common is a set containing following list of utilities. These utilities are wide
 * [msg\_literal](https://github.com/Tekenlight/service_utils/wiki/msg_literals)
 * [utils](https://github.com/Tekenlight/service_utils/wiki/utils)
 * [Primitive Serde](https://github.com/Tekenlight/service_utils/wiki/primitive_serde)
+* [Compression](https://github.com/Tekenlight/service_utils/wiki/compression)

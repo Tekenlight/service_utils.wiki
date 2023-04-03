@@ -7,7 +7,7 @@
   * [Random number generator](https://github.com/Tekenlight/service_utils/wiki/utils)
   * [Utils](https://github.com/Tekenlight/service_utils/wiki/utils)
   * [Primitive Serde](https://github.com/Tekenlight/service_utils/wiki/primitive_serde)
-  * [Compression Serde](https://github.com/Tekenlight/service_utils/wiki/compression)
+  * [Compression](https://github.com/Tekenlight/service_utils/wiki/compression)
 * **_[jwt](https://github.com/Tekenlight/service_utils/wiki/jwt)_**
 * **_[WS(Web Sockets)](https://github.com/Tekenlight/service_utils/wiki/Web-Sockets)_**
   * [web\_socket](https://github.com/Tekenlight/service_utils/wiki/web_socket)
