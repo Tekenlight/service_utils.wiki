@@ -159,21 +159,5 @@ local table_access_object = signgle\_crud\_factory.new(context, db_name, table_n
 > #### ERROR:
 > Any exceptions are thrown
 
-### single\_crud\_object:approve(context, obj);
-> #### DESCRIPTION:
-> Performs APPROVE (based on table spec) operation on the table using the key passed in the variable arguments of the function, if entity_state column is not present, error is thrown
->
-> #### PARAMETERS:
-> context: table, [user\_context](https://github.com/Tekenlight/service_utils/wiki/user-Context)    
-> obj: table, the lua object which is being used in the calling program  
->
-> #### RETURN:
-> status: boolean, true if successful  
-> msg: string, if status is false (unsuccessful update) the error message is returned here  
-> ret: integer, 0 => where clause did not match any record, >0 => number of records updated, -1 => error condition
->
-> #### ERROR:
-> Any exceptions are thrown
-
 
 
