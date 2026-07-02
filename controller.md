@@ -34,6 +34,7 @@ The processing steps followed in handling of a HTTP request is illustrated here
 10. END (COMMIT or ROLLBACK) database transaction if necessary
 11. Serialize the return object to a JSON string using the definition provided in the [IDL](https://github.com/Tekenlight/service_utils/wiki/idldef) file
 12. Prepare the response (statuss being 200 series, or 500 series)
+    1. If the header "X-Resp-Json-Wrapper-Tag" is passed the value of the header will be used to enclose the reponse JSON in an outer { ... } body. This facility is useful for clients using RFC7159 (earlier to RFC 8259) where root element with [ ... ] was not allowed.
 13. Send response
 
 ### WEBSOCKET message procesing

@@ -16,7 +16,7 @@ Sample xml file :
 <?xml version="1.0" encoding="UTF-8"?>
 <ns:tbldef xmlns:ns="http://evpoco.tekenlight.org/tbl_spec"
                 name="<tablename, e.g.BIOP_COMPANIES>" database_schema="<name of database schema, e.g. BIOP_ADMIN>" tablespace="<tablesace name, e.g. master>" package="<name of the package, e.g. biop.registrar.tbl>">
-    <columns soft_del="true/false" creation_fields="true/false" update_fields="true/false" internal_id="true/false">
+    <columns soft_del="true/false" creation_fields="true/false" update_fields="true/false" internal_id="true/false" enable_audit="true/false">
         <column name="<first column name, e.g. org_id>" type="<first column type, e.g. org_id_type>" key_column="true/false">
             <doc>Documentation (if required)<doc/>
         </column>
@@ -54,6 +54,7 @@ Each element and attribute is briefly defined below :
   * soft\_del : True if the user wants the deletion to be a soft delete, false for a physical delete.
   * creation\_fields : True if the user wants to add columns creation\_uid and creation\_time(maintained automatically).
   * update\_fields : True if the user wants to add columns update\_uid and update\_time(maintained automatically).
+  * enable\_audit : True if the user wants to add columns update\_uid and update\_time(maintained automatically).
 * **column** : Each column element depicts each column in the table.
   * name : It takes name of the column.
   * type : It takes the type of the column.
